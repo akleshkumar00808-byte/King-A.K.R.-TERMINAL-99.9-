@@ -1,0 +1,4725 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING AKR TERMINAL v112.1 - 0/5 LADDER + BIG/SMALL + RED/GREEN + PATTERN FLOW ENGINE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ==========================================================================
+           ROOT & DESIGN TOKENS (SLOW-MOTION DYNAMIC COLOR SHIFT ENGINE)
+           ========================================================================== */
+        :root {
+            --bg-main: #020617;
+            --bg-gradient:
+                radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.22), transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.20), transparent 45%),
+                radial-gradient(circle at 50% 55%, rgba(168, 85, 247, 0.15), transparent 55%),
+                radial-gradient(circle at 20% 88%, rgba(16, 185, 129, 0.18), transparent 48%),
+                linear-gradient(180deg, rgba(4, 9, 21, 0.96) 0%, rgba(2, 6, 17, 0.98) 55%, rgba(1, 3, 10, 1) 100%);
+            --card-bg: linear-gradient(165deg, rgba(15, 23, 42, 0.85) 0%, rgba(8, 14, 28, 0.90) 100%);
+            --card-border: rgba(34, 211, 238, 0.65);
+            --neon-cyan: #22d3ee;
+            --neon-green: #10b981;
+            --neon-bright-green: #34d399;
+            --neon-red: #f43f5e;
+            --neon-yellow: #fbbf24;
+            --neon-purple: #a855f7;
+            --neon-pink: #ec4899;
+            --neon-orange: #fb923c;
+            --neon-blue: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        @keyframes dynamicChromaShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes dynamicTextGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .auto-color-cycle {
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .chroma-text-glow {
+            background: linear-gradient(90deg, #ff007f, #00f5d4, #ffbe0b, #8338ec, #3a86ff, #ff007f);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: dynamicTextGradient 18s ease infinite, dynamicChromaShift 32s linear infinite;
+        }
+
+        .chroma-border-glow {
+            animation: dynamicChromaShift 26s linear infinite;
+            border-color: #22d3ee !important;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            padding: 12px;
+            max-width: 880px;
+            margin: 0 auto;
+            padding-bottom: 52px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            animation: dynamicChromaShift 45s linear infinite;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(34, 211, 238, 0.18) 1px, transparent 1px),
+                radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px, 44px 44px, 28px 28px, 28px 28px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #winScreenOverlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9990;
+            display: none;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.22) 0%, rgba(16, 185, 129, 0.16) 42%, rgba(34, 211, 238, 0.12) 68%, transparent 88%);
+        }
+
+        #winScreenOverlay.active-win-fx {
+            display: block;
+            animation: winScreenFlash 1.2s ease-out forwards;
+        }
+
+        @keyframes winScreenFlash {
+            0% { opacity: 0; transform: scale(0.96); }
+            25% { opacity: 0.75; transform: scale(1.01); }
+            100% { opacity: 0; transform: scale(1.03); }
+        }
+
+        .win-shockwave-ring {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 70px;
+            height: 70px;
+            margin-left: -35px;
+            margin-top: -35px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-yellow);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+            pointer-events: none;
+            z-index: 9995;
+            display: none;
+        }
+
+        .win-shockwave-ring.burst {
+            display: block;
+            animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes shockwaveExpand {
+            0% { transform: scale(0.4); opacity: 0.7; border-color: var(--neon-yellow); }
+            65% { opacity: 0.35; border-color: var(--neon-bright-green); }
+            100% { transform: scale(3.6); opacity: 0; border-color: var(--neon-cyan); }
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.9;
+        }
+
+        #bottomScrollCanvas {
+            width: 100%;
+            height: 106px;
+            display: block;
+            border-radius: 14px;
+            border: 1.5px solid rgba(34, 211, 238, 0.6);
+            background: rgba(3, 9, 22, 0.75);
+            margin-top: 2px;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; display: none;
+        }
+
+        .terminal-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ==========================================================================
+           COLORFUL RIBBON ACCENTS & LIVE TAGS
+           ========================================================================== */
+        .section-rainbow-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .color-tag-pill {
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 11px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+        .color-tag-pill:hover { transform: scale(1.04); }
+
+        .tag-cyan { background: rgba(34, 211, 238, 0.2); color: #67e8f9; border: 1.5px solid rgba(34, 211, 238, 0.7); box-shadow: 0 0 12px rgba(34, 211, 238, 0.3); }
+        .tag-gold { background: rgba(251, 191, 36, 0.2); color: #fde047; border: 1.5px solid rgba(251, 191, 36, 0.75); box-shadow: 0 0 12px rgba(251, 191, 36, 0.3); }
+        .tag-pink { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; border: 1.5px solid rgba(236, 72, 153, 0.75); box-shadow: 0 0 12px rgba(236, 72, 153, 0.3); }
+        .tag-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1.5px solid rgba(16, 185, 129, 0.75); box-shadow: 0 0 12px rgba(16, 185, 129, 0.3); }
+        .tag-purple { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1.5px solid rgba(168, 85, 247, 0.75); box-shadow: 0 0 12px rgba(168, 85, 247, 0.3); }
+
+        /* ==========================================================================
+           SIGNATURE HERO HEADER
+           ========================================================================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background:
+                linear-gradient(125deg, rgba(15, 28, 58, 0.9) 0%, rgba(38, 14, 68, 0.88) 50%, rgba(8, 42, 70, 0.9) 100%);
+            border: 2px solid rgba(34, 211, 238, 0.8);
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(34, 211, 238, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3.5px;
+            background: linear-gradient(90deg, #22d3ee, #fbbf24, #ec4899, #10b981, #a855f7, #22d3ee);
+            background-size: 200% 100%;
+            animation: dynamicTextGradient 16s linear infinite;
+            box-shadow: 0 0 15px #22d3ee;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .ai-chip-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(145deg, #fde047 0%, #f97316 48%, #ec4899 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+            animation: pulseGlow 6s infinite ease-in-out, dynamicChromaShift 22s linear infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5); }
+            50% { box-shadow: 0 8px 35px rgba(236, 72, 153, 0.7); }
+        }
+
+        .vip-tag {
+            background: linear-gradient(90deg, #10b981, #22d3ee, #fde047);
+            color: #03111c;
+            font-weight: 900;
+            font-size: 10px;
+            padding: 3px 12px;
+            border-radius: 999px;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 4px;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            animation: dynamicChromaShift 25s linear infinite;
+        }
+
+        .title-text h1 {
+            font-size: 19px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff 0%, #67e8f9 45%, #fde047 85%, #f472b6 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.8px;
+            animation: dynamicTextGradient 18s ease infinite, dynamicChromaShift 32s linear infinite;
+        }
+
+        .title-text p {
+            font-size: 10.5px;
+            color: #e2e8f0;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* ==========================================================================
+           MASTER CONTROLS & SESSION BAR
+           ========================================================================== */
+        .master-controls-bar {
+            display: flex; gap: 10px; margin-bottom: 12px; justify-content: center;
+        }
+
+        .master-btn {
+            flex: 1; padding: 12px 14px; border-radius: 16px; font-weight: 900; font-size: 12.5px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer; transition: all 0.2s ease; letter-spacing: 0.4px;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .master-btn:hover { transform: translateY(-2px); }
+        .master-btn:active { transform: scale(0.96); }
+
+        .speaker-master-off {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1.5px solid rgba(148, 163, 184, 0.5);
+            color: var(--text-muted);
+        }
+        .speaker-master-on {
+            background: linear-gradient(135deg, #059669 0%, #10b981 55%, #06b6d4 100%);
+            border: 1.5px solid rgba(167, 243, 208, 0.9);
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .private-vault-trigger-btn {
+            background: linear-gradient(135deg, #7e22ce 0%, #c026d3 55%, #ea580c 100%);
+            border: 1.5px solid rgba(253, 224, 71, 0.9);
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 25px rgba(192, 38, 211, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .private-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(1, 4, 12, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 9950;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .private-drawer-backdrop.open {
+            display: flex;
+        }
+
+        .private-drawer-panel {
+            width: 92%;
+            max-width: 440px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(22, 9, 46, 0.96) 0%, rgba(7, 24, 48, 0.97) 52%, rgba(2, 7, 18, 0.99) 100%);
+            border-left: 2px solid rgba(236, 72, 153, 0.8);
+            box-shadow: -15px 0 45px rgba(0, 0, 0, 0.9);
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: slideDrawerIn 0.25s cubic-bezier(0.22, 1, 0.36, 1), dynamicChromaShift 34s linear infinite;
+        }
+
+        @keyframes slideDrawerIn {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(0); }
+        }
+
+        .drawer-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            padding-bottom: 12px;
+        }
+
+        .drawer-close-btn {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            border: 1px solid rgba(253, 164, 175, 0.6);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 7px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .lock-banner {
+            background: linear-gradient(135deg, rgba(136, 19, 55, 0.92), rgba(190, 18, 60, 0.92));
+            border: 2px solid var(--neon-yellow);
+            color: #fff;
+            padding: 14px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.5);
+            display: none;
+            animation: dynamicChromaShift 18s linear infinite;
+        }
+
+        .session-card {
+            background: linear-gradient(135deg, rgba(15, 28, 52, 0.8), rgba(28, 15, 52, 0.8));
+            border: 1.5px solid rgba(56, 189, 248, 0.6);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .session-status-badge {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(34, 211, 238, 0.25));
+            border: 1px solid rgba(52, 211, 153, 0.85);
+            color: var(--neon-bright-green);
+            font-size: 11px;
+            font-weight: 900;
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        /* ==========================================================================
+           ELEVATED CARDS
+           ========================================================================== */
+        .card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 14px;
+            position: relative;
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+            animation: dynamicChromaShift 36s linear infinite;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 16px; right: 16px; height: 3px;
+            background: linear-gradient(90deg, #22d3ee, #fbbf24, #ec4899, #10b981, #a855f7);
+            background-size: 200% 100%;
+            animation: dynamicTextGradient 16s linear infinite;
+            opacity: 0.95;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .pnl-badge {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(52, 211, 153, 0.8);
+            color: var(--neon-bright-green);
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 10px;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .input-group { margin-bottom: 10px; }
+        .input-group label {
+            display: block;
+            font-size: 11.5px;
+            color: #fde68a;
+            margin-bottom: 5px;
+            font-weight: 800;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            background: rgba(2, 7, 18, 0.85);
+            border: 1.5px solid rgba(56, 189, 248, 0.6);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            outline: none;
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+
+        .martingale-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .martingale-table th {
+            color: var(--neon-cyan);
+            font-weight: 900;
+            text-align: left;
+            padding: 8px 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            font-size: 11.5px;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .martingale-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-weight: 800;
+        }
+
+        .martingale-row-active {
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(251, 191, 36, 0.15));
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .status-active-badge {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #022c22;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            display: inline-block;
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+
+        /* ==========================================================================
+           MAIN ENGINE CARD & LIVE CHART
+           ========================================================================== */
+        .neural-engine-card {
+            border: 2.5px solid rgba(34, 211, 238, 0.85);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.18), transparent 55%),
+                linear-gradient(175deg, rgba(14, 28, 56, 0.75) 0%, rgba(5, 14, 30, 0.82) 100%);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.75),
+                0 0 38px rgba(34, 211, 238, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+
+        .top-chart-box {
+            background: rgba(2, 7, 17, 0.78);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.6);
+            animation: dynamicChromaShift 32s linear infinite;
+        }
+
+        .chart-laser-scanner {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-yellow), var(--neon-pink), transparent);
+            box-shadow: 0 0 14px var(--neon-cyan);
+            animation: scanChartLaser 7s infinite ease-in-out, dynamicChromaShift 22s linear infinite;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.85;
+        }
+
+        @keyframes scanChartLaser {
+            0% { top: 4%; opacity: 0.35; }
+            50% { top: 94%; opacity: 0.85; }
+            100% { top: 4%; opacity: 0.35; }
+        }
+
+        #momentumChart { width: 100%; height: 136px; display: block; }
+
+        .chart-legend-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.22);
+            font-size: 10px;
+            font-weight: 800;
+            color: #cbd5e1;
+        }
+
+        /* ==========================================================================
+           4-5 ROUND TREND LOCK STRIP
+           ========================================================================== */
+        .rounds-tracker-strip {
+            background: linear-gradient(145deg, rgba(8, 20, 44, 0.8), rgba(22, 14, 44, 0.8));
+            border: 1.5px solid rgba(56, 189, 248, 0.6);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+            animation: dynamicChromaShift 34s linear infinite;
+        }
+
+        .rounds-tracker-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .rounds-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .round-period-pill {
+            background: rgba(7, 17, 36, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 14px;
+            padding: 8px 4px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .round-period-pill.pivot-highlight {
+            border-color: var(--neon-yellow);
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.4);
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.22), rgba(7, 17, 36, 0.85));
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+
+        .round-pill-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            font-weight: 800;
+        }
+
+        .round-pill-num {
+            font-size: 15px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .round-pill-cat {
+            font-size: 9.5px;
+            font-weight: 900;
+        }
+
+        /* ==========================================================================
+           SIGNATURE PREDATOR SIGNAL BOX
+           ========================================================================== */
+        .signal-recommendation-box {
+            background:
+                radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.22), transparent 55%),
+                radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.20), transparent 55%),
+                linear-gradient(170deg, rgba(24, 16, 48, 0.75) 0%, rgba(8, 20, 42, 0.80) 100%);
+            border: 3px solid var(--neon-cyan);
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(34, 211, 238, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.2s linear;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .dual-prediction-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pred-pane-next {
+            background: linear-gradient(165deg, rgba(251, 191, 36, 0.18), rgba(7, 16, 34, 0.75));
+            border: 2px solid rgba(251, 191, 36, 0.9);
+            border-radius: 18px;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(253, 224, 71, 0.3);
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .pred-pane-prev {
+            background: linear-gradient(165deg, rgba(168, 85, 247, 0.2), rgba(7, 16, 34, 0.75));
+            border: 2px solid rgba(236, 72, 153, 0.85);
+            border-radius: 18px;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(244, 114, 182, 0.3);
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .pred-pane-prev.high-chance-glow {
+            background: linear-gradient(165deg, rgba(16, 185, 129, 0.25), rgba(7, 16, 34, 0.75));
+            border-color: var(--neon-bright-green);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(167, 243, 208, 0.4);
+        }
+
+        .pred-pane-tag {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            margin-bottom: 4px;
+        }
+
+        .pred-pane-next .pred-pane-tag { color: var(--neon-yellow); }
+        .pred-pane-prev .pred-pane-tag { color: #f472b6; }
+
+        .prev-trend-display {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            background: linear-gradient(90deg, #fde047, #f472b6, #67e8f9);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+            animation: dynamicTextGradient 16s ease infinite, dynamicChromaShift 30s linear infinite;
+        }
+
+        .prev-trend-display.is-high {
+            background: linear-gradient(90deg, #6ee7b7, #fde047, #67e8f9);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: dynamicTextGradient 16s ease infinite, dynamicChromaShift 30s linear infinite;
+        }
+
+        .prev-trend-sub {
+            font-size: 10px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-top: 3px;
+        }
+
+        .prev-chance-badge {
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 900;
+            background: rgba(236, 72, 153, 0.3);
+            color: #fdf2f8;
+            border: 1px solid rgba(244, 114, 182, 0.8);
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .prev-chance-badge.high {
+            background: rgba(16, 185, 129, 0.3);
+            color: #ecfdf5;
+            border-color: var(--neon-bright-green);
+        }
+
+        .color-spinner-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--neon-cyan);
+            border-right-color: var(--neon-yellow);
+            border-bottom-color: var(--neon-pink);
+            border-left-color: var(--neon-bright-green);
+            margin: 6px auto;
+            display: none;
+            animation: dynamicChromaShift 18s linear infinite;
+        }
+
+        .spin-anim { animation: spinWheel 0.5s linear infinite, dynamicChromaShift 18s linear infinite; }
+        @keyframes spinWheel { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .signal-big-display {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.65), 0 2px 10px rgba(0, 0, 0, 0.9);
+            position: relative;
+            z-index: 2;
+            line-height: 1.15;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .lap-pill-banner {
+            margin-top: 4px;
+            padding: 5px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(251, 191, 36, 0.8);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        /* ==========================================================================
+           HOT NUMBERS STRIKE ZONE
+           ========================================================================== */
+        .hot-numbers-arena-strip {
+            margin-top: 10px;
+            width: 100%;
+            background:
+                linear-gradient(145deg, rgba(32, 14, 52, 0.8) 0%, rgba(9, 30, 58, 0.8) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.85);
+            border-radius: 20px;
+            padding: 12px 14px;
+            position: relative;
+            z-index: 2;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: dynamicChromaShift 32s linear infinite;
+        }
+
+        .hot-arena-title {
+            font-size: 11px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #fde047, #fb923c, #f472b6, #67e8f9);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.6px;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            animation: dynamicTextGradient 16s ease infinite, dynamicChromaShift 26s linear infinite;
+        }
+
+        .hot-numbers-badges-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .hot-num-pill {
+            background: linear-gradient(145deg, rgba(251, 146, 60, 0.2), rgba(6, 13, 28, 0.85));
+            border: 1.5px solid rgba(251, 146, 60, 0.9);
+            border-radius: 16px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .hot-num-pill.memory-pill {
+            background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(6, 13, 28, 0.85));
+            border: 1.5px solid rgba(34, 211, 238, 0.9);
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .hot-num-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: #f8fafc;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .hot-num-chip {
+            min-width: 46px;
+            height: 46px;
+            padding: 0 10px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fde047 0%, #f97316 55%, #e11d48 100%);
+            color: #090d16;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(249, 115, 22, 0.55), inset 0 1px 4px rgba(255, 255, 255, 0.8);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .hot-num-pill.memory-pill .hot-num-chip {
+            background: linear-gradient(145deg, #67e8f9 0%, #22d3ee 50%, #a855f7 100%);
+            color: #04101d;
+            box-shadow: 0 6px 18px rgba(34, 211, 238, 0.55), inset 0 1px 4px rgba(255, 255, 255, 0.8);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .hot-zone-caption {
+            margin-top: 9px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(251, 191, 36, 0.3);
+            font-size: 10px;
+            font-weight: 800;
+            color: #fde68a;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        /* ==========================================================================
+           TIMER, TRANSITION, MENTOR & MARKET FLOW
+           ========================================================================== */
+        .mindlock-hud {
+            background: rgba(3, 11, 25, 0.75);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            animation: dynamicChromaShift 32s linear infinite;
+        }
+
+        .timer-select-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timer-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            color: #e2e8f0;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+        .timer-btn.active {
+            background: linear-gradient(135deg, #10b981, #22d3ee);
+            color: #03131d;
+            border-color: transparent;
+            font-weight: 900;
+        }
+
+        .mindlock-progress-bar {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 999px;
+            height: 7px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .mindlock-fill {
+            background: linear-gradient(90deg, #22d3ee, #10b981, #fbbf24);
+            height: 100%;
+            width: 0%;
+            transition: width 1s linear;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .pattern-status-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pattern-match-box {
+            background: rgba(3, 10, 24, 0.8);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .transition-history-card {
+            background: linear-gradient(135deg, rgba(22, 28, 52, 0.8), rgba(8, 30, 54, 0.8));
+            border: 1.5px solid rgba(251, 191, 36, 0.8);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+        .transition-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 11px;
+            font-weight: 800;
+            flex: 1;
+        }
+        .transition-details h4 {
+            color: var(--neon-cyan);
+            font-size: 11.5px;
+            font-weight: 900;
+        }
+        .gemini-mini-speaker {
+            background: linear-gradient(135deg, #10b981, #22d3ee);
+            border: none;
+            color: #02131c;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 7px 12px;
+            border-radius: 11px;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .ai-psychology-box {
+            background: linear-gradient(135deg, rgba(38, 18, 65, 0.8), rgba(10, 24, 48, 0.8));
+            border: 1.5px solid rgba(236, 72, 153, 0.8);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: dynamicChromaShift 32s linear infinite;
+        }
+        .mentor-avatar {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(145deg, #ec4899, #8b5cf6, #fbbf24);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.4);
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+        .mentor-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .mentor-title {
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--neon-yellow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mentor-text {
+            font-size: 11.5px;
+            color: #f1f5f9;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .market-flow-box {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(56, 189, 248, 0.65);
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+            animation: dynamicChromaShift 34s linear infinite;
+        }
+
+        .flow-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+            padding-bottom: 8px;
+        }
+
+        .flow-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .flow-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .flow-stat-item {
+            background: rgba(2, 7, 18, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 12px;
+            padding: 8px 6px;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+
+        .flow-stat-label { font-size: 9.5px; color: var(--text-muted); font-weight: 800; margin-bottom: 2px; }
+        .flow-stat-val { font-size: 12px; font-weight: 900; color: var(--neon-yellow); }
+
+        .algorithm-guide-card {
+            background: linear-gradient(160deg, rgba(25, 17, 54, 0.8), rgba(7, 17, 36, 0.84));
+            border: 1.5px solid rgba(168, 85, 247, 0.8);
+            border-radius: 22px;
+            padding: 16px;
+            margin-top: 14px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+            animation: dynamicChromaShift 38s linear infinite;
+        }
+
+        .guide-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--neon-yellow);
+            margin-bottom: 9px;
+            animation: dynamicChromaShift 26s linear infinite;
+        }
+
+        .guide-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+            font-weight: 700;
+        }
+        .guide-list li b { color: #67e8f9; }
+
+        .warning-speaker-box {
+            background: linear-gradient(145deg, rgba(32, 18, 48, 0.8), rgba(7, 20, 40, 0.84));
+            border: 1.5px solid rgba(251, 191, 36, 0.8);
+            border-radius: 22px;
+            padding: 16px;
+            margin-top: 14px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+            animation: dynamicChromaShift 32s linear infinite;
+        }
+
+        .mega-speaker-btn {
+            background: linear-gradient(135deg, #10b981, #22d3ee);
+            border: none;
+            color: #02131c;
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 7px 14px;
+            border-radius: 11px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-win {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #022c22;
+            border: 1.5px solid #a7f3d0;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 13px;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .btn-loss {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #fff;
+            border: 1.5px solid #fda4af;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 13px;
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+        .btn-undo {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090d16;
+            border: 1.5px solid #fde68a;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 13px;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        /* ==========================================================================
+           HISTORY LOG & CRISP STATUS BADGES
+           ========================================================================== */
+        #historyLogList {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .history-terminal-row {
+            background: linear-gradient(145deg, rgba(13, 30, 56, 0.8), rgba(6, 16, 32, 0.84));
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border-radius: 20px;
+            padding: 13px 16px;
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            transition: transform 0.16s ease, border-color 0.16s ease;
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+
+        .history-terminal-row:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-cyan);
+        }
+
+        .history-row-jackpot {
+            background: linear-gradient(145deg, rgba(32, 22, 56, 0.85), rgba(11, 26, 48, 0.85)) !important;
+            border: 1.5px solid rgba(251, 191, 36, 0.95) !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 22px rgba(251, 191, 36, 0.3) !important;
+        }
+
+        .history-row-win {
+            border-color: rgba(52, 211, 153, 0.75) !important;
+        }
+
+        .history-row-loss {
+            border-color: rgba(244, 63, 94, 0.7) !important;
+        }
+
+        .cyber-win-glow {
+            border-color: var(--neon-yellow) !important;
+            box-shadow: 0 0 24px rgba(251, 191, 36, 0.35), 0 0 16px rgba(16, 185, 129, 0.25) !important;
+        }
+
+        .cyber-loss-glow {
+            border-color: var(--neon-red) !important;
+            box-shadow: 0 0 28px rgba(244, 63, 94, 0.5) !important;
+        }
+
+        .badge-jackpot {
+            color: #ffffff;
+            background: linear-gradient(90deg, #e11d48 0%, #f97316 50%, #10b981 100%);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(254, 240, 138, 0.9);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.45);
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+
+        .badge-win {
+            color: #ecfdf5;
+            background: linear-gradient(135deg, #059669, #10b981);
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(167, 243, 208, 0.8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 900;
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .badge-loss {
+            color: #fda4af;
+            background: rgba(136, 19, 55, 0.65);
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(244, 63, 94, 0.8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 900;
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .badge-saved {
+            color: #67e8f9;
+            background: rgba(8, 145, 178, 0.3);
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(34, 211, 238, 0.65);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .clear-btn {
+            background: rgba(225, 29, 72, 0.25);
+            border: 1px solid rgba(244, 63, 94, 0.75);
+            color: #fda4af;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 7px 14px;
+            border-radius: 11px;
+            cursor: pointer;
+            animation: dynamicChromaShift 24s linear infinite;
+        }
+
+        .pivot-banner {
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(236, 72, 153, 0.2));
+            border: 1.5px solid rgba(251, 191, 36, 0.8);
+            color: #fef3c7;
+            padding: 9px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+            animation: dynamicChromaShift 22s linear infinite;
+        }
+
+        .ladder-vault-card {
+            background: rgba(4, 13, 28, 0.9);
+            border: 1.5px solid rgba(168, 85, 247, 0.65);
+            border-radius: 18px;
+            padding: 14px;
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+        .ladder-vault-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #d8b4fe;
+        }
+        .ladder-scroll-box {
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .ladder-item-row {
+            background: rgba(2, 7, 18, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 18px;
+            padding: 9px 13px;
+            margin-bottom: 8px;
+            font-size: 11.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            animation: dynamicChromaShift 28s linear infinite;
+        }
+        .ladder-item-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .ladder-seq-text {
+            font-weight: 800;
+            word-break: break-word;
+            flex: 1;
+            min-width: 140px;
+        }
+        .ladder-time-tag {
+            color: var(--neon-yellow);
+            font-size: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ladder-subflow-meta {
+            font-size: 10px;
+            font-weight: 800;
+            color: #cbd5e1;
+            line-height: 1.35;
+        }
+
+        /* ==========================================================================
+           SMOOTH ROTATING ORBIT SPINNER (BOTTOM HUD CARD)
+           ========================================================================== */
+        .bottom-elevated-hud {
+            margin-top: 10px;
+            margin-bottom: 12px;
+            padding: 12px 14px;
+            border-color: rgba(168, 85, 247, 0.9);
+            background: linear-gradient(165deg, rgba(20, 11, 48, 0.85) 0%, rgba(6, 15, 34, 0.9) 100%);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+            animation: dynamicChromaShift 30s linear infinite;
+        }
+
+        .bottom-orbit-spinner {
+            width: 44px;
+            height: 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .orbit-dot-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(34, 211, 238, 0.6);
+            animation: rotateOrbitRing 14s linear infinite, dynamicChromaShift 24s linear infinite;
+        }
+
+        .orbit-center-node {
+            width: 14px;
+            height: 14px;
+            background: var(--neon-purple);
+            border-radius: 50%;
+            box-shadow: 0 0 14px var(--neon-purple);
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+
+        .orbit-sat-node {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            animation: dynamicChromaShift 20s linear infinite;
+        }
+
+        .sat-1 { top: -4px; left: 50%; transform: translateX(-50%); background: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+        .sat-2 { right: -4px; top: 50%; transform: translateY(-50%); background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+        .sat-3 { bottom: -4px; left: 50%; transform: translateX(-50%); background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .sat-4 { left: -4px; top: 50%; transform: translateY(-50%); background: #ec4899; box-shadow: 0 0 10px #ec4899; }
+
+        @keyframes rotateOrbitRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #02050d; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple)); border-radius: 999px; }
+    </style>
+</head>
+<body>
+
+    <div id="winScreenOverlay"></div>
+    <div id="winShockwaveRing" class="win-shockwave-ring"></div>
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- SIDE PRIVATE DRAWER FOR 0 & 5 UNLIMITED LADDER MEMORY -->
+    <div id="privateLadderDrawer" class="private-drawer-backdrop" onclick="handleBackdropClose(event)">
+        <div class="private-drawer-panel" onclick="event.stopPropagation()">
+            <div class="drawer-header-bar">
+                <div>
+                    <div style="font-size:14px; font-weight:900; color:var(--neon-yellow);">🔐 अमर न्यूरल मेमोरी व 0/5 सीढ़ी वॉल्ट</div>
+                    <div id="drawerMemoryStats" style="font-size:10.5px; color:var(--neon-cyan); font-weight:800;">0 सीढ़ी: 0 | 5 सीढ़ी: 0 (अनलिमिटेड)</div>
+                </div>
+                <button type="button" class="drawer-close-btn" onclick="togglePrivateLadderDrawer(false)">✕ बंद करें</button>
+            </div>
+
+            <div id="patternMatchAlertBanner" style="background:rgba(16,185,129,0.15); border:1.5px solid rgba(52,211,153,0.75); border-radius:14px; padding:10px 12px; font-size:11.5px; font-weight:800; color:var(--neon-bright-green);">
+                🧠 सीढ़ी में अंक + BIG/SMALL + RED/GREEN/VIOLET कैद और मिलान हो रहे हैं।
+            </div>
+
+            <div class="ladder-vault-card">
+                <div class="ladder-vault-header">
+                    <span>🟢 0 सीढ़ी अमर मेमोरी (B/S + R/G/V)</span>
+                    <span id="countBadge0" style="font-size:10.5px; color:var(--neon-bright-green);">0 सीढ़ियाँ</span>
+                </div>
+                <div id="ladderVault0List" class="ladder-scroll-box"></div>
+            </div>
+
+            <div class="ladder-vault-card">
+                <div class="ladder-vault-header">
+                    <span>🟣 5 सीढ़ी अमर मेमोरी (B/S + R/G/V)</span>
+                    <span id="countBadge5" style="font-size:10.5px; color:#d8b4fe;">0 सीढ़ियाँ</span>
+                </div>
+                <div id="ladderVault5List" class="ladder-scroll-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="terminal-container">
+
+        <div class="header">
+            <div class="header-logo">
+                <div class="ai-chip-icon">👑</div>
+                <div class="title-text">
+                    <span class="vip-tag">KING AKR v112.1 JACKPOT • SMART ZIG-ZAG + SLOW CHROMA</span>
+                    <h1>BIG / SMALL ENGINE</h1>
+                    <p>5/0 सीढ़ी (B/S + R/G मिलान) • स्मार्ट ज़िग-ज़ैग • जैकपॉट</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-rainbow-strip">
+            <span class="color-tag-pill tag-cyan">⚡ 5/0 सीढ़ी फ्लो लॉक</span>
+            <span class="color-tag-pill tag-gold">🪜 स्मार्ट ज़िग-ज़ैग फ़िल्टर</span>
+            <span class="color-tag-pill tag-pink">🧠 अमर न्यूरल मेमोरी</span>
+            <span class="color-tag-pill tag-green">🔋 स्लो-मोशन बैटरी सेफ</span>
+        </div>
+
+        <div class="master-controls-bar">
+            <button id="masterSpeakerBtn" class="master-btn speaker-master-on" onclick="toggleMasterSpeaker()">
+                <span id="speakerIconStatus">🔊</span>
+                <span id="speakerTextStatus">स्पीकर: चालू</span>
+            </button>
+            <button type="button" class="master-btn private-vault-trigger-btn" onclick="togglePrivateLadderDrawer(true)">
+                <span>🔐</span>
+                <span id="privateVaultBtnLabel">0/5 वॉल्ट</span>
+            </button>
+        </div>
+
+        <div id="withdrawalLockBanner" class="lock-banner">
+            🔒 टारगेट पूरा! पहले विड्रॉल करें।
+            <br>
+            <button onclick="confirmWithdrawalReset()" style="margin-top:8px; background:var(--neon-bright-green); color:#022c22; padding:6px 16px; border-radius:8px; font-weight:900; cursor:pointer;">
+                ✓ विड्रॉल पूरा (रीसेट)
+            </button>
+        </div>
+
+        <div class="session-card">
+            <div>
+                <span style="font-size: 11.5px; color: var(--neon-cyan); font-weight: 900;">🕒 समय:</span>
+                <span id="liveClockTime" style="font-size: 12px; font-weight: 800; color: #fff;">--:--:--</span>
+                <span style="font-size: 10px; color: #fde047; font-weight: 800; margin-left: 6px;">• सक्रिय सत्र</span>
+            </div>
+            <div>
+                <span class="session-status-badge" id="liveSessionBadge">मेमोरी सुरक्षित</span>
+            </div>
+        </div>
+
+        <div class="card neural-engine-card" id="mainEngineCard">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <span style="font-size: 14px; font-weight: 900; color: var(--neon-yellow);">👑 DUAL BIG / SMALL JACKPOT SIGNAL</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button class="cyber-btn" style="padding: 4px 10px; font-size: 10px; border-radius:9px; background:linear-gradient(135deg,#10b981,#22d3ee); color:#02131c; font-weight:900;" onclick="speakPredictionSummary()">🔊 सुनें</button>
+                    <span style="background: rgba(16, 185, 129, 0.22); border: 1.5px solid rgba(52, 211, 153, 0.8); color: var(--neon-bright-green); font-size: 10.5px; font-weight: 900; padding: 4px 10px; border-radius: 9px;" id="accuracyBadge">90%</span>
+                </div>
+            </div>
+
+            <div class="mindlock-hud">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--neon-cyan);" id="mindlockTitle">⏱️ टाइमर: 1.0 मि</div>
+                    <button class="timer-btn" style="background: linear-gradient(135deg,#fbbf24,#f97316); color: #090d16; border:none; padding: 5px 12px; font-weight:900;" onclick="startCustomTimer()">▶️ शुरू</button>
+                </div>
+                <div class="timer-select-row">
+                    <button class="timer-btn" onclick="setTimerDuration(0.5, this)">30s</button>
+                    <button class="timer-btn active" onclick="setTimerDuration(1.0, this)">1 मि</button>
+                    <button class="timer-btn" onclick="setTimerDuration(3.0, this)">3 मि</button>
+                    <button class="timer-btn" onclick="setTimerDuration(5.0, this)">5 मि</button>
+                </div>
+                <div class="mindlock-progress-bar">
+                    <div class="mindlock-fill" id="mindlockFillBar"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94a3b8; font-weight:800;">
+                    <span>🎯 राउंड काउंटडाउन</span>
+                    <span style="color:#67e8f9;">5/0 सीढ़ी (B/S + R/G) सक्रिय</span>
+                </div>
+            </div>
+
+            <!-- 4-5 Round Trend Lock Strip -->
+            <div class="rounds-tracker-strip">
+                <div class="rounds-tracker-top">
+                    <span>🔒 4–5 राउंड ट्रेंड लॉक</span>
+                    <span id="rounds05WatchBadge" style="color: var(--neon-yellow);">0/5 नज़र</span>
+                </div>
+                <div class="rounds-pills-grid" id="last4RoundsGrid"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px dashed rgba(148,163,184,0.22); padding-top:7px;">
+                    <span id="roundsPatternInsightText" style="font-size: 10.5px; font-weight: 800; color: #fde68a;">
+                        0/5 सीढ़ी और स्मार्ट ज़िग-ज़ैग मिलान सक्रिय
+                    </span>
+                    <span style="font-size: 9.5px; font-weight: 800; color: #67e8f9;">BIG: 5–9 • SMALL: 0–4</span>
+                </div>
+            </div>
+
+            <div id="pivotAlertBanner" class="pivot-banner" style="display: none;">
+                <span id="pivotAlertText">🔮 0/5 अलर्ट</span>
+                <span style="color: var(--neon-yellow);">0/5 RUN</span>
+            </div>
+
+            <div class="top-chart-box">
+                <div class="chart-laser-scanner"></div>
+                <div style="font-size: 10.5px; font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: var(--neon-cyan);">📉 लाइव चार्ट • अंक प्रवाह व पैटर्न ग्राफ</span>
+                    <span style="color: var(--neon-yellow);" id="vaultCountBadge">रिकॉर्ड: 0 | अमर: 0</span>
+                </div>
+                <canvas id="momentumChart"></canvas>
+                <div class="chart-legend-footer">
+                    <span><b style="color:#34d399;">●</b> BIG (5–9)</span>
+                    <span><b style="color:#fb7185;">●</b> SMALL (0–4)</span>
+                    <span><b style="color:#fbbf24;">●</b> 0/5 पिवट</span>
+                </div>
+            </div>
+
+            <!-- Dual Display Prediction Box -->
+            <div class="signal-recommendation-box" id="signalBoxContainer">
+                <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-bottom:8px; position:relative; z-index:2;">
+                    <span style="font-size: 11px; font-weight: 900; color: #fde047; letter-spacing: 0.8px;">☠️ KING AKR JACKPOT SIGNAL • 5/0 सीढ़ी + B/S + R/G</span>
+                    <button class="cyber-btn" style="padding: 4px 10px; font-size: 9.5px; border-radius:8px; background:linear-gradient(135deg,#e11d48,#f97316); color:#fff; font-weight:900; border:1px solid rgba(254,240,138,0.7);" onclick="speakCurrentSignal()">🔊 सुनें</button>
+                </div>
+
+                <div class="color-spinner-ring" id="spinnerWheel"></div>
+
+                <div class="dual-prediction-split" id="dualPredictionSplit">
+                    <div class="pred-pane-next">
+                        <span class="pred-pane-tag">☠️ अगला (NEXT)</span>
+                        <div class="signal-big-display" id="signalDisplay">BIG</div>
+                        <div class="prev-trend-sub" id="nextSignalNote">दांव ₹10 | रिटर्न ₹20</div>
+                        <span style="margin-top:6px; font-size:9px; font-weight:800; color:#fde68a;">⚡ मुख्य सिग्नल</span>
+                    </div>
+
+                    <div class="pred-pane-prev" id="prevTrendPane">
+                        <span class="pred-pane-tag">🧠 अमर मेमोरी ट्रेंड</span>
+                        <div class="prev-trend-display" id="prevTrendDisplay">BIG (3x)</div>
+                        <div class="prev-trend-sub" id="prevTrendSubText">बेस्ट ट्रेंड</div>
+                        <span class="prev-chance-badge" id="prevHighChanceBadge">🔥 ट्रेंड</span>
+                    </div>
+                </div>
+
+                <div class="lap-pill-banner" id="activeLapNameBadge">सीढ़ी & फ्लो: 5/0 Ladder + B/S + R/G Match</div>
+
+                <!-- HOT NUMBERS ZONE -->
+                <div class="hot-numbers-arena-strip" id="hotNumbersZoneBox">
+                    <div class="hot-arena-title">🔥✨ HOT NUMBERS STRIKE — सीढ़ी व अमर मेमोरी हॉट अंक ✨🔥</div>
+                    <div class="hot-numbers-badges-row">
+                        <div class="hot-num-pill">
+                            <div class="hot-num-label">🪜 सीढ़ी हॉट<br><span id="hotLadderSubLabel" style="font-size:9px; color:#fde047;">सीढ़ी हॉट</span></div>
+                            <div class="hot-num-chip" id="hotLadderNumBadge">#6</div>
+                        </div>
+                        <div class="hot-num-pill memory-pill">
+                            <div class="hot-num-label">🧠 अमर मेमोरी हॉट<br><span id="hotMemorySubLabel" style="font-size:9px; color:#67e8f9;">BIG (9x) हिट</span></div>
+                            <div class="hot-num-chip" id="hotMemoryNumBadge">#6</div>
+                        </div>
+                    </div>
+                    <div class="hot-zone-caption">
+                        <span>🎯 हॉट अंक या 0/5 सीढ़ी मैच पर JACKPOT WIN</span>
+                        <span style="color:#6ee7b7;">0/5 वॉल्ट सिंक (B/S + R/G)</span>
+                    </div>
+                </div>
+
+                <div style="font-size: 11.5px; font-weight: 800; color: #f8fafc; margin-top: 10px; position:relative; z-index:2;" id="subBetText">मेमोरी व 5/0 सीढ़ी (B/S + R/G) फ्लो सक्रिय</div>
+                <div id="patternDetectedLabel" style="font-size: 10.5px; color: var(--neon-yellow); margin-top: 4px; font-weight: 800; position:relative; z-index:2;">स्टेटस: लॉक</div>
+            </div>
+
+            <div class="pattern-status-row">
+                <div class="pattern-match-box" id="patternMatchBoxUI">
+                    <span style="font-size: 10.5px; font-weight: 800; color: #cbd5e1;">पैटर्न:</span>
+                    <span style="font-size: 12px; font-weight: 900;" id="patternMatchStatusSymbol">⚡ लाइव</span>
+                </div>
+                <div class="pattern-match-box">
+                    <span style="font-size: 10.5px; font-weight: 800; color: #cbd5e1;">स्थिति:</span>
+                    <span style="font-size: 11.5px; font-weight: 900; color: var(--neon-bright-green);" id="patternMatchAccuracyText">90%</span>
+                </div>
+            </div>
+
+            <!-- Deep History Lookback Transition Card -->
+            <div class="transition-history-card">
+                <div class="transition-details">
+                    <h4>🔄 पिछला ट्रैक: <span style="color:#f472b6; font-size:9.5px;">(अमर रिकॉर्ड व सीढ़ी B/S + R/G मिलान)</span></h4>
+                    <div><span id="lastTransitionText" style="color: var(--neon-yellow);">पिछला रिकॉर्ड स्कैन...</span></div>
+                </div>
+                <button class="gemini-mini-speaker" onclick="speakTransitionInfo()">🔊 सुनें</button>
+            </div>
+
+            <!-- AI Psychology Mentor Box -->
+            <div class="ai-psychology-box">
+                <div class="mentor-avatar">🧠</div>
+                <div class="mentor-content">
+                    <div class="mentor-title">
+                        <span>AI मेंटर • स्मार्ट गाइड</span>
+                        <span id="mentorLevelTag" style="color: var(--neon-bright-green); font-size: 10.5px;">L1 सेफ</span>
+                    </div>
+                    <div class="mentor-text" id="mentorAdviceText">
+                        "बॉस, टेंशन मत लो! 5/0 सीढ़ी (B/S + R/G) और स्मार्ट ज़िग-ज़ैग लॉक है।"
+                    </div>
+                </div>
+                <button class="gemini-mini-speaker" onclick="speakMentorAdvice()">🔊 सुनें</button>
+            </div>
+
+            <!-- Live Feed Status & Actions (Manual 0-9 Pad Removed) -->
+            <div style="border-top: 1px solid rgba(148, 163, 184, 0.22); padding-top: 14px; margin-top: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 900; color: var(--neon-cyan);">📡 लाइव ऑटो-रिसीवर • अप्रूव व अपडेट</span>
+                    <span style="font-size: 11.5px; font-weight: 800; color: var(--neon-yellow);" id="lastResultBadge">लास्ट: #?</span>
+                </div>
+                <div id="liveAutoReceiverStatus" style="background: rgba(2, 7, 18, 0.78); border: 1px solid rgba(52, 211, 153, 0.55); border-radius: 12px; padding: 9px 12px; font-size: 11px; font-weight: 800; color: #6ee7b7; margin-bottom: 8px;">
+                    ✅ ऑटो-अप्रूव लाइव फ़ीड तैयार • जो भी नंबर आएगा स्वतः अप्रूव होकर अपडेट होगा
+                </div>
+
+                <div class="action-row">
+                    <button type="button" class="btn-win" onclick="manualResult('WIN')">✓ WIN</button>
+                    <button type="button" class="btn-loss" onclick="manualResult('LOSS')">✕ LOSS</button>
+                    <button type="button" class="btn-undo" onclick="undoLastEntry()">↩️ UNDO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="market-flow-box">
+            <div class="flow-header">
+                <div class="flow-title">📊 मार्केट मूड • 5/0 सीढ़ी (B/S + R/G) व पैटर्न रडार</div>
+                <button type="button" class="cyber-btn" style="padding: 4px 10px; font-size: 9.5px; border-radius:8px; background:linear-gradient(135deg,#10b981,#22d3ee); color:#02131c; font-weight:900;" onclick="speakMarketFlowDetails()">🔊 सुनें</button>
+            </div>
+            <div class="flow-stats-grid">
+                <div class="flow-stat-item">
+                    <div class="flow-stat-label">मूड</div>
+                    <div class="flow-stat-val" id="flowGameMood">🎁 देने में</div>
+                </div>
+                <div class="flow-stat-item">
+                    <div class="flow-stat-label">फ्लो</div>
+                    <div class="flow-stat-val" id="flowStatusVal">🔄 संतुलित</div>
+                </div>
+                <div class="flow-stat-item">
+                    <div class="flow-stat-label">जोखिम</div>
+                    <div class="flow-stat-val" id="flowRiskVal" style="color: var(--neon-bright-green);">🟢 सेफ</div>
+                </div>
+            </div>
+            <div style="font-size: 10.5px; color: #cbd5e1; font-weight: 700; text-align: center;" id="flowAdviceDesc">
+                5 और 0 की सीढ़ी में अंक + BIG/SMALL + RED/GREEN/VIOLET कैद व मिलान सक्रिय
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">💳 मार्टिंगेल प्लान • रिस्क कंट्रोल</span>
+                <span class="pnl-badge" id="livePnLBadge">PnL: +₹0</span>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>बैलेंस (₹)</label>
+                    <input type="number" id="totalBalance" value="100" onchange="recalculatePlan()">
+                </div>
+                <div class="input-group">
+                    <label>वॉलेट (₹)</label>
+                    <input type="number" id="liveWalletInput" value="100" onchange="manualWalletUpdate()" style="color: var(--neon-yellow);">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>लेवल्स</label>
+                    <select id="martingaleLevelSelect" onchange="recalculatePlan()">
+                        <option value="2">2 बेट</option>
+                        <option value="3" selected>3 लेवल</option>
+                        <option value="4">4 लेवल</option>
+                        <option value="5">5 लेवल</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>मल्टीप्लायर</label>
+                    <select id="multiplierSelect" onchange="recalculatePlan()">
+                        <option value="1.8">1.8x</option>
+                        <option value="2" selected>2.0x</option>
+                        <option value="2.5">2.5x</option>
+                        <option value="3">3.0x</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="martingale-table">
+                <thead>
+                    <tr>
+                        <th>लेवल</th>
+                        <th>दांव (₹)</th>
+                        <th>रिटर्न</th>
+                        <th>स्थिति</th>
+                    </tr>
+                </thead>
+                <tbody id="martingaleTableBody"></tbody>
+            </table>
+            <div style="margin-top:9px; font-size:10px; font-weight:800; color:#fde68a; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+                <span>💡 WIN पर ऑटो L1 रीसेट</span>
+                <span style="color:#6ee7b7;">2x टारगेट पर विड्रॉल लॉक</span>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: #e2e8f0; margin: 12px 0 6px 0;">
+            <span id="smallTrendText" style="color:#fda4af;">SMALL (0-4): 50%</span>
+            <span id="bigTrendText" style="color:#6ee7b7;">BIG (5-9): 50%</span>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.85); border-radius: 999px; height: 10px; width: 100%; margin-bottom: 14px; overflow: hidden; display: flex; border: 1.5px solid rgba(148, 163, 184, 0.35);">
+            <div id="buyerBar" style="background: linear-gradient(90deg, #10b981, #22d3ee); height: 100%; width: 50%; transition: width 0.4s;"></div>
+            <div id="sellerBar" style="background: linear-gradient(90deg, #f43f5e, #fbbf24); height: 100%; width: 50%; transition: width 0.4s;"></div>
+        </div>
+
+        <div class="algorithm-guide-card">
+            <div class="guide-title">📜 मुख्य नियम • स्मार्ट टर्मिनल गाइड</div>
+            <ul class="guide-list">
+                <li>🎰 <b>JACKPOT WIN:</b> हॉट नंबर या 0/5 सीढ़ी मैच होने पर।</li>
+                <li>⚡ <b>स्मार्ट ज़िग-ज़ैग:</b> साफ़ अल्टरनेट चाल पर ही ज़िग-ज़ैग; डबल या 0/5 आते ही ट्रेंड फ्लो में स्विच।</li>
+                <li>🧠 <b>सीढ़ी में B/S + R/G मिलान:</b> हर 0 और 5 की सीढ़ी के पुराने B/S और R/G क्रम से मौजूदा कदम का मिलान होता है।</li>
+                <li>🔋 <b>स्लो-मोशन कलर:</b> डिज़ाइन और रंग शिफ्ट बरकरार रखते हुए बैटरी लोड कम रखा गया है।</li>
+            </ul>
+        </div>
+
+        <div class="warning-speaker-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                <div style="font-size: 13px; font-weight: 900; color: var(--neon-yellow);">⚠️ मेंटर सलाह • सेफ्टी नोट</div>
+                <button type="button" class="mega-speaker-btn" onclick="speakAllNumbersCondition()">🔊 सुनें</button>
+            </div>
+            <p id="warningBoxText" style="font-size: 11.5px; line-height: 1.45; color: #e2e8f0; font-weight: 700;">
+                5 और 0 की सीढ़ी में अंक, BIG/SMALL और RED/GREEN/VIOLET कैद व मिलान होते हैं, और स्मार्ट ज़िग-ज़ैग फ़िल्टर झांसे से बचाकर फ्लो के साथ चलता है — सीढ़ी और फ्लो देखकर खेलें।
+            </p>
+        </div>
+
+        <div style="margin-top: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 13.5px; font-weight: 900; color: var(--neon-yellow);">💾 हिस्ट्री लॉग • लाइव रिकॉर्ड</span>
+            <button type="button" class="clear-btn" onclick="clearHistory()">🧹 स्क्रीन साफ़ करें</button>
+        </div>
+        <div id="historyLogList"></div>
+
+        <!-- ELEVATED LOWER HUD WITH SMOOTH ORBIT SPINNER -->
+        <div class="card bottom-elevated-hud">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px;">
+                <div class="bottom-orbit-spinner">
+                    <div class="orbit-dot-ring">
+                        <div class="orbit-sat-node sat-1"></div>
+                        <div class="orbit-sat-node sat-2"></div>
+                        <div class="orbit-sat-node sat-3"></div>
+                        <div class="orbit-sat-node sat-4"></div>
+                    </div>
+                    <div class="orbit-center-node"></div>
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="color-tag-pill tag-purple">● 0/5 सीढ़ी</span>
+                    <span class="color-tag-pill tag-green">● BIG / SMALL</span>
+                    <span class="color-tag-pill tag-pink">● RED / GREEN</span>
+                </div>
+            </div>
+
+            <canvas id="bottomScrollCanvas"></canvas>
+
+            <div style="border-top: 1px dashed rgba(148, 163, 184, 0.3); padding-top: 8px; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: #67e8f9; text-align: center;">
+                <span id="bottomLiveTerminalStatus">v112.1 JACKPOT • अगला सिग्नल: BIG</span>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    /* ==========================================================================
+       KING AKR TERMINAL v112.1 - SMART ZIG-ZAG + SLOW CHROMA + 0/5 LADDER
+       ========================================================================== */
+
+    let isSpeakerActive = true;
+
+    let initialBalance = 100;
+    let currentWallet = 100;
+    let currentLevel = 1;
+    let betPlan = [10, 25, 60];
+    let totalRiskPlan = [10, 35, 95];
+
+    let isGameLockedForWithdrawal = false;
+
+    let currentSignal = "BIG";
+    let previousTrendText = "BIG (3x)";
+    let previousTrendSub = "बेस्ट ट्रेंड";
+    let previousChanceLabel = "🔥 ट्रेंड";
+    let previousIsHighChance = false;
+    let currentLapName = "5/0 Ladder + B/S + R/G Match";
+    let luckySmallNum = null;
+    let luckyBigNum = null;
+    let predictedNextLadderDigit = null;
+    let predictedNextMemoryDigit = null;
+
+    let historyData = [];
+    let permanentImmortalVault = [];
+    let immortalTrendArchive = [];
+
+    let ladderVault_0 = [];
+    let ladderVault_5 = [];
+    let currentBuildingLadder = null;
+    let latestPatternMatchNotice = "🧠 सीढ़ी में अंक + BIG/SMALL + RED/GREEN/VIOLET कैद और मिलान हो रहे हैं।";
+
+    // 🚀 SELF-LEARNING MISTAKE & ANTI-STUCK MEMORY VAULT
+    let lossPatternVault = [];
+
+    function saveLossPatterns() {
+        try {
+            localStorage.setItem('king_akr_loss_pattern_vault', JSON.stringify(lossPatternVault));
+        } catch(e) {}
+    }
+
+    function loadLossPatterns() {
+        let saved = localStorage.getItem('king_akr_loss_pattern_vault');
+        if (saved) {
+            try {
+                let parsed = JSON.parse(saved);
+                lossPatternVault = Array.isArray(parsed) ? parsed : [];
+            } catch(e) { lossPatternVault = []; }
+        }
+    }
+    loadLossPatterns();
+
+    function buildSelfLearningContextKey(recentNumsNewestFirst) {
+        let arr = Array.isArray(recentNumsNewestFirst) ? recentNumsNewestFirst : [];
+        let chrono = [...arr].reverse();
+        let last5 = chrono.slice(-5);
+        let bs5 = last5.map(n => getSizeTagShort(n)).join("-");
+        let rg5 = last5.map(n => getColorTagShort(n)).join("-");
+        let ladderKey = (currentBuildingLadder && Array.isArray(currentBuildingLadder.sequence))
+            ? currentBuildingLadder.sequence.join("-")
+            : "NO_LADDER";
+        return `${ladderKey}|BS:${bs5}|RG:${rg5}`;
+    }
+
+    function recordSelfLearningMistake(failedSignal, actualNum, recentNumsNewestFirst) {
+        if (failedSignal !== "BIG" && failedSignal !== "SMALL") return;
+        let actualCat = actualNum >= 5 ? "BIG" : "SMALL";
+        let contextKey = buildSelfLearningContextKey(recentNumsNewestFirst);
+        let ladderSeqKey = (currentBuildingLadder && Array.isArray(currentBuildingLadder.sequence))
+            ? currentBuildingLadder.sequence.join("-")
+            : "";
+
+        let existing = lossPatternVault.find(
+            item => item.contextKey === contextKey && item.failedSignal === failedSignal
+        );
+
+        if (existing) {
+            existing.mistakes = (existing.mistakes || 1) + 1;
+            existing.actualResult = actualCat;
+            existing.actualNum = actualNum;
+            existing.timestamp = new Date().toLocaleTimeString();
+        } else {
+            lossPatternVault.unshift({
+                seqKey: ladderSeqKey,
+                contextKey: contextKey,
+                failedSignal: failedSignal,
+                actualResult: actualCat,
+                actualNum: actualNum,
+                mistakes: 1,
+                timestamp: new Date().toLocaleTimeString()
+            });
+        }
+
+        if (lossPatternVault.length > 120) lossPatternVault.pop();
+        saveLossPatterns();
+    }
+
+    function getSelfLearningPenaltyForSignal(candidateSignal, recentNumsNewestFirst) {
+        let contextKey = buildSelfLearningContextKey(recentNumsNewestFirst);
+        let ladderSeqKey = (currentBuildingLadder && Array.isArray(currentBuildingLadder.sequence))
+            ? currentBuildingLadder.sequence.join("-")
+            : "";
+        let chrono = [...(recentNumsNewestFirst || [])].reverse();
+        let bs4 = chrono.slice(-4).map(n => getSizeTagShort(n)).join("-");
+
+        let penalty = 0;
+        for (let lp of lossPatternVault) {
+            if (lp.failedSignal !== candidateSignal) continue;
+            if (lp.contextKey === contextKey) {
+                penalty += 4 * (lp.mistakes || 1);
+            } else if (ladderSeqKey && lp.seqKey === ladderSeqKey) {
+                penalty += 3 * (lp.mistakes || 1);
+            } else if (bs4 && typeof lp.contextKey === "string" && lp.contextKey.includes(`BS:${bs4}`)) {
+                penalty += 2 * (lp.mistakes || 1);
+            }
+        }
+        return penalty;
+    }
+
+    function applyAutoSelfLearningDecision(primarySig, recentNumsNewestFirst) {
+        let altSig = primarySig === "BIG" ? "SMALL" : "BIG";
+        let primaryPen = getSelfLearningPenaltyForSignal(primarySig, recentNumsNewestFirst);
+        let altPen = getSelfLearningPenaltyForSignal(altSig, recentNumsNewestFirst);
+
+        if (primaryPen >= 3 && primaryPen > altPen) {
+            return {
+                signal: altSig,
+                learnedAdaptation: true,
+                reason: `खुद से सीखा: ${primarySig} पर पिछली ग़लती (${primaryPen}x) ➔ ${altSig}`
+            };
+        }
+
+        return {
+            signal: primarySig,
+            learnedAdaptation: false,
+            reason: ""
+        };
+    }
+
+    let consecutiveLosses = 0;
+    let isAiPaused = false;
+
+    let selectedTimerMinutes = 1.0;
+    let timerInterval = null;
+    let timeRemainingSeconds = 60;
+
+    const BIG_PAIR_SET = new Set([
+        "27", "39", "36", "59", "29", "83", "30", "13", "33", "38"
+    ]);
+
+    const SMALL_PAIR_SET = new Set([
+        "37", "79", "64", "92", "19", "21", "72", "46", "04", "05"
+    ]);
+
+    function getSizeTagShort(num) {
+        return num >= 5 ? "B" : "S";
+    }
+
+    function getColorTagShort(num) {
+        if (num === 0 || num === 5) return "V";
+        return (num % 2 === 1) ? "G" : "R";
+    }
+
+    function getDigitColorCategory(num) {
+        if (num === 0 || num === 5) return "VIOLET (0/5)";
+        return (num % 2 === 1) ? "GREEN (ODD)" : "RED (EVEN)";
+    }
+
+    function togglePrivateLadderDrawer(openState) {
+        const drawer = document.getElementById('privateLadderDrawer');
+        if (!drawer) return;
+        if (typeof openState === 'boolean') {
+            drawer.classList.toggle('open', openState);
+        } else {
+            drawer.classList.toggle('open');
+        }
+        renderLadderVaultsUI();
+        triggerAudioBeep(620, 'sine', 0.1);
+    }
+
+    function handleBackdropClose(event) {
+        if (event.target && event.target.id === 'privateLadderDrawer') {
+            togglePrivateLadderDrawer(false);
+        }
+    }
+
+    function saveLadderVaults() {
+        try {
+            localStorage.setItem('king_akr_ladder_0_vault', JSON.stringify(ladderVault_0));
+            localStorage.setItem('king_akr_ladder_5_vault', JSON.stringify(ladderVault_5));
+        } catch(e) {}
+    }
+
+    function normalizeLadderEntry(entry) {
+        if (!entry || !Array.isArray(entry.sequence)) return entry;
+        let seq = entry.sequence;
+        let sizeFlow = Array.isArray(entry.sizeFlow) && entry.sizeFlow.length === seq.length
+            ? entry.sizeFlow
+            : seq.map(n => getSizeTagShort(n));
+        let colorFlow = Array.isArray(entry.colorFlow) && entry.colorFlow.length === seq.length
+            ? entry.colorFlow
+            : seq.map(n => getColorTagShort(n));
+        return Object.assign({}, entry, {
+            sizeFlow: sizeFlow,
+            colorFlow: colorFlow
+        });
+    }
+
+    function loadLadderVaults() {
+        let saved0 = localStorage.getItem('king_akr_ladder_0_vault');
+        let saved5 = localStorage.getItem('king_akr_ladder_5_vault');
+        if (saved0) {
+            try {
+                let arr0 = JSON.parse(saved0);
+                ladderVault_0 = Array.isArray(arr0) ? arr0.map(normalizeLadderEntry) : [];
+            } catch(e) { ladderVault_0 = []; }
+        }
+        if (saved5) {
+            try {
+                let arr5 = JSON.parse(saved5);
+                ladderVault_5 = Array.isArray(arr5) ? arr5.map(normalizeLadderEntry) : [];
+            } catch(e) { ladderVault_5 = []; }
+        }
+    }
+
+    loadLadderVaults();
+
+    /* ==========================================================================
+       SMART CHART PATTERN & ZIG-ZAG TRAP DETECTOR
+       ========================================================================== */
+    function detectChartPatternReference(catsChrono) {
+        if (!Array.isArray(catsChrono) || catsChrono.length === 0) {
+            return {
+                patternName: "FLOW READY",
+                nextSuggested: "BIG",
+                matchedHistoryCount: 0,
+                summary: "0/5 सीढ़ी + फ्लो प्रतीक्षा"
+            };
+        }
+
+        let n = catsChrono.length;
+        let lastCat = catsChrono[n - 1];
+
+        let sameTail = 1;
+        for (let i = n - 2; i >= 0; i--) {
+            if (catsChrono[i] === lastCat) sameTail++;
+            else break;
+        }
+        if (sameTail >= 5) {
+            return {
+                patternName: `Long Trend (${lastCat} ${sameTail}x)`,
+                nextSuggested: lastCat,
+                matchedHistoryCount: sameTail,
+                summary: `Long ${lastCat} (${sameTail}x)`
+            };
+        }
+
+        if (sameTail === 4) {
+            return {
+                patternName: `Quadra Trend (${lastCat} 4x)`,
+                nextSuggested: lastCat,
+                matchedHistoryCount: 4,
+                summary: `Quadra ${lastCat} (4x)`
+            };
+        }
+
+        if (sameTail === 3) {
+            return {
+                patternName: `Triple Trend (${lastCat} 3x)`,
+                nextSuggested: lastCat,
+                matchedHistoryCount: 3,
+                summary: `Triple ${lastCat} (3x)`
+            };
+        }
+
+        if (n >= 3) {
+            let altLen = 1;
+            for (let i = n - 1; i >= 1; i--) {
+                if (catsChrono[i] !== catsChrono[i - 1]) altLen++;
+                else break;
+            }
+            let startIdxOfAlt = n - altLen;
+            let priorStreakBeforeAlt = 0;
+            if (startIdxOfAlt > 0) {
+                let anchorCat = catsChrono[startIdxOfAlt - 1];
+                for (let k = startIdxOfAlt - 1; k >= 0; k--) {
+                    if (catsChrono[k] === anchorCat) priorStreakBeforeAlt++;
+                    else break;
+                }
+            }
+
+            if (altLen >= 3 && priorStreakBeforeAlt < 3) {
+                let opp = lastCat === "BIG" ? "SMALL" : "BIG";
+                return {
+                    patternName: `Smart Zig-Zag (${altLen} step)`,
+                    nextSuggested: opp,
+                    matchedHistoryCount: altLen,
+                    summary: `स्मार्ट ज़िग-ज़ैग ➔ ${opp}`
+                };
+            } else if (altLen >= 2 && priorStreakBeforeAlt >= 3) {
+                let trapAnchor = catsChrono[startIdxOfAlt - 1];
+                return {
+                    patternName: `Trap Guard (${trapAnchor} ${priorStreakBeforeAlt}x)`,
+                    nextSuggested: lastCat,
+                    matchedHistoryCount: priorStreakBeforeAlt,
+                    summary: `ट्रैप सेफ ➔ ${lastCat}`
+                };
+            }
+        }
+
+        if (n >= 4) {
+            let tailSlice = catsChrono.slice(-8);
+            let groups = [];
+            for (let c of tailSlice) {
+                if (groups.length === 0 || groups[groups.length - 1].cat !== c) {
+                    groups.push({ cat: c, len: 1 });
+                } else {
+                    groups[groups.length - 1].len++;
+                }
+            }
+
+            if (groups.length >= 2) {
+                let gLast = groups[groups.length - 1];
+                let gPrev = groups[groups.length - 2];
+
+                if (gPrev.len === 2 && gLast.len >= 1 && gLast.len < 4 && groups.length >= 3 && groups[groups.length - 3].len >= 3) {
+                    return {
+                        patternName: `Four in Two Flow`,
+                        nextSuggested: groups[groups.length - 3].cat,
+                        matchedHistoryCount: groups.length,
+                        summary: `4-in-2 फ्लो`
+                    };
+                }
+
+                if (gPrev.len === 1 && groups.length >= 3 && groups[groups.length - 3].len >= 3 && gLast.len < 4) {
+                    return {
+                        patternName: `Four in One Flow`,
+                        nextSuggested: groups[groups.length - 3].cat,
+                        matchedHistoryCount: groups.length,
+                        summary: `4-in-1 फ्लो`
+                    };
+                }
+
+                if (gPrev.len === 2 && groups.length >= 3 && groups[groups.length - 3].len >= 2 && gLast.len < 3) {
+                    return {
+                        patternName: `Three in Two Flow`,
+                        nextSuggested: groups[groups.length - 3].cat,
+                        matchedHistoryCount: groups.length,
+                        summary: `3-in-2 फ्लो`
+                    };
+                }
+
+                if (gPrev.len === 1 && groups.length >= 3 && groups[groups.length - 3].len >= 2 && gLast.len < 3) {
+                    return {
+                        patternName: `Three in One Flow`,
+                        nextSuggested: groups[groups.length - 3].cat,
+                        matchedHistoryCount: groups.length,
+                        summary: `3-in-1 फ्लो`
+                    };
+                }
+
+                if (gPrev.len === 1 && groups.length >= 3 && groups[groups.length - 3].len === 2 && gLast.len < 2) {
+                    return {
+                        patternName: `Two in One Flow`,
+                        nextSuggested: groups[groups.length - 3].cat,
+                        matchedHistoryCount: groups.length,
+                        summary: `2-in-1 फ्लो`
+                    };
+                }
+
+                if (gPrev.len === 2 && gLast.len === 1) {
+                    return {
+                        patternName: `Double Trend (${gLast.cat} Pair)`,
+                        nextSuggested: gLast.cat,
+                        matchedHistoryCount: 2,
+                        summary: `Double ➔ ${gLast.cat}`
+                    };
+                }
+            }
+        }
+
+        let immortalNums = (permanentImmortalVault || []).map(x => x.num);
+        let immortalCats = immortalNums.map(num => num >= 5 ? "BIG" : "SMALL");
+        let simHits = 0;
+        if (n >= 2 && immortalCats.length >= 3) {
+            let pat2 = catsChrono.slice(-2);
+            for (let i = 0; i < immortalCats.length - 2; i++) {
+                if (immortalCats[i] === pat2[0] && immortalCats[i + 1] === pat2[1]) {
+                    simHits++;
+                }
+            }
+        }
+
+        return {
+            patternName: sameTail === 2 ? `Double Flow (${lastCat} 2x)` : `Flow (${lastCat})`,
+            nextSuggested: lastCat,
+            matchedHistoryCount: simHits,
+            summary: simHits > 0 ? `फ्लो मिलान (${simHits}x)` : `फ्लो ${lastCat}`
+        };
+    }
+
+    /* ==========================================================================
+       5 & 0 LADDER PRIMARY FLOW INTELLIGENCE (WITH B/S & R/G CAPTURE & MATCH)
+       ========================================================================== */
+    function analyzeZeroFiveLadderPrimaryFlow(recentNumsNewestFirst) {
+        if (!Array.isArray(recentNumsNewestFirst) || recentNumsNewestFirst.length === 0) {
+            return {
+                hasActiveLadder: false,
+                pivotDigit: null,
+                stairSequence: [],
+                stairBigSmall: [],
+                stairColors: [],
+                signal: "BIG",
+                ladderLabel: "5/0 सीढ़ी प्रतीक्षा",
+                matchedPastLadderCount: 0,
+                predictedDigit: 6,
+                colorHint: "R/G READY"
+            };
+        }
+
+        let chrono = [...recentNumsNewestFirst].reverse();
+        let allCatsChrono = chrono.map(n => n >= 5 ? "BIG" : "SMALL");
+        let patRef = detectChartPatternReference(allCatsChrono);
+
+        let lastCat = allCatsChrono[allCatsChrono.length - 1];
+        let freshStreak = 1;
+        for (let i = allCatsChrono.length - 2; i >= 0; i--) {
+            if (allCatsChrono[i] === lastCat) freshStreak++;
+            else break;
+        }
+
+        let lastPivotIdx = -1;
+        for (let i = chrono.length - 1; i >= 0; i--) {
+            if (chrono[i] === 0 || chrono[i] === 5) {
+                lastPivotIdx = i;
+                break;
+            }
+        }
+
+        if (lastPivotIdx === -1) {
+            let lastN = chrono[chrono.length - 1];
+            let noPivotSig = freshStreak >= 2 ? lastCat : (patRef.nextSuggested || lastCat);
+            let learnedNoPivot = applyAutoSelfLearningDecision(noPivotSig, recentNumsNewestFirst);
+            return {
+                hasActiveLadder: false,
+                pivotDigit: null,
+                stairSequence: chrono.slice(-4),
+                stairBigSmall: chrono.slice(-4).map(n => getSizeTagShort(n)),
+                stairColors: chrono.slice(-4).map(n => getColorTagShort(n)),
+                signal: learnedNoPivot.signal,
+                ladderLabel: learnedNoPivot.learnedAdaptation
+                    ? `No 0/5 • ${learnedNoPivot.reason}`
+                    : `No 0/5 • ${patRef.summary}`,
+                matchedPastLadderCount: patRef.matchedHistoryCount,
+                predictedDigit: (lastN + 2) % 10,
+                colorHint: getColorTagShort(lastN) === "G" ? "RED/GREEN फ्लो" : "GREEN/RED फ्लो"
+            };
+        }
+
+        let pivotDigit = chrono[lastPivotIdx];
+        let afterNums = chrono.slice(lastPivotIdx + 1);
+        let afterCats = afterNums.map(n => n >= 5 ? "BIG" : "SMALL");
+        let afterSizeTags = afterNums.map(n => getSizeTagShort(n));
+        let afterColorTags = afterNums.map(n => getColorTagShort(n));
+
+        let primaryPool = pivotDigit === 0 ? ladderVault_0 : ladderVault_5;
+        let secondaryPool = pivotDigit === 0 ? ladderVault_5 : ladderVault_0;
+        let combinedPools = [
+            ...(Array.isArray(primaryPool) ? primaryPool : []),
+            ...(Array.isArray(secondaryPool) ? secondaryPool : [])
+        ];
+
+        let matchedPastCount = 0;
+        let bigVotes = 0;
+        let smallVotes = 0;
+        let pastFollowDigits = [];
+        let pastFollowColors = [];
+
+        for (let rawItem of combinedPools) {
+            let item = normalizeLadderEntry(rawItem);
+            if (!item || !Array.isArray(item.sequence) || item.sequence.length < 2) continue;
+
+            let isSamePivot = item.pivot === pivotDigit;
+            let poolWeight = isSamePivot ? 2 : 1;
+
+            let seqRest = item.sequence.slice(1);
+            let restSize = item.sizeFlow ? item.sizeFlow.slice(1) : seqRest.map(d => getSizeTagShort(d));
+            let restColor = item.colorFlow ? item.colorFlow.slice(1) : seqRest.map(d => getColorTagShort(d));
+            let restCats = seqRest.map(d => d >= 5 ? "BIG" : "SMALL");
+
+            if (afterNums.length === 0) {
+                if (seqRest.length >= 1) {
+                    if (restCats[0] === "BIG") bigVotes += poolWeight;
+                    else smallVotes += poolWeight;
+                    pastFollowDigits.push(seqRest[0]);
+                    pastFollowColors.push(restColor[0]);
+                    matchedPastCount++;
+                }
+            } else {
+                let prefixLen = Math.min(afterNums.length, seqRest.length);
+                let bsMatches = 0;
+                let rgMatches = 0;
+                for (let k = 0; k < prefixLen; k++) {
+                    if (restSize[k] === afterSizeTags[k]) bsMatches++;
+                    if (restColor[k] === afterColorTags[k]) rgMatches++;
+                }
+
+                if ((bsMatches >= Math.ceil(prefixLen * 0.6) || rgMatches >= Math.ceil(prefixLen * 0.6)) && seqRest.length > prefixLen) {
+                    let nextCat = restCats[prefixLen];
+                    let matchScore = poolWeight + bsMatches + rgMatches;
+                    if (nextCat === "BIG") bigVotes += matchScore;
+                    else smallVotes += matchScore;
+                    pastFollowDigits.push(seqRest[prefixLen]);
+                    pastFollowColors.push(restColor[prefixLen]);
+                    matchedPastCount++;
+                }
+            }
+        }
+
+        if (Array.isArray(permanentImmortalVault) && permanentImmortalVault.length > 1) {
+            let immChrono = [...permanentImmortalVault].map(x => x.num).reverse();
+            for (let i = 0; i < immChrono.length - 1; i++) {
+                if (immChrono[i] === pivotDigit) {
+                    let nextD = immChrono[i + 1];
+                    if (nextD >= 5) bigVotes += 1;
+                    else smallVotes += 1;
+                    pastFollowDigits.push(nextD);
+                    pastFollowColors.push(getColorTagShort(nextD));
+                }
+            }
+        }
+
+        let bigLossPen = getSelfLearningPenaltyForSignal("BIG", recentNumsNewestFirst);
+        let smallLossPen = getSelfLearningPenaltyForSignal("SMALL", recentNumsNewestFirst);
+        bigVotes = Math.max(0, bigVotes - bigLossPen);
+        smallVotes = Math.max(0, smallVotes - smallLossPen);
+
+        let signal = "BIG";
+        if (matchedPastCount > 0 && bigVotes !== smallVotes) {
+            signal = bigVotes > smallVotes ? "BIG" : "SMALL";
+        } else if (freshStreak >= 2) {
+            signal = lastCat;
+        } else if (afterCats.length === 0) {
+            if (bigVotes !== smallVotes) {
+                signal = bigVotes > smallVotes ? "BIG" : "SMALL";
+            } else {
+                signal = pivotDigit === 5 ? "BIG" : "SMALL";
+            }
+        } else if (afterCats.length === 1) {
+            signal = afterCats[0];
+        } else {
+            let lastTwoSame = afterCats[afterCats.length - 1] === afterCats[afterCats.length - 2];
+            if (lastTwoSame) {
+                signal = afterCats[afterCats.length - 1];
+            } else if (bigVotes !== smallVotes) {
+                signal = bigVotes > smallVotes ? "BIG" : "SMALL";
+            } else {
+                signal = patRef.nextSuggested || afterCats[afterCats.length - 1];
+            }
+        }
+
+        let learnedDecision = applyAutoSelfLearningDecision(signal, recentNumsNewestFirst);
+        signal = learnedDecision.signal;
+
+        let predDigit = pastFollowDigits.length > 0
+            ? pastFollowDigits[0]
+            : ((afterNums.length > 0 ? (afterNums[afterNums.length - 1] + (pivotDigit === 5 ? 3 : 2)) : (pivotDigit + 2)) % 10);
+
+        let bsStr = afterSizeTags.length > 0 ? afterSizeTags.join("-") : "START";
+        let rgStr = afterColorTags.length > 0 ? afterColorTags.join("-") : "V";
+        let seqDisplay = [pivotDigit, ...afterNums].join("→");
+        let matchTag = matchedPastCount > 0 ? ` (${matchedPastCount}x मैच: B${bigVotes}/S${smallVotes})` : "";
+        let learnTag = learnedDecision.learnedAdaptation ? ` • ${learnedDecision.reason}` : "";
+        let label = `${pivotDigit}-सीढ़ी [${seqDisplay}] • B/S:${bsStr} • R/G:${rgStr}${matchTag} • ${patRef.summary}${learnTag}`;
+
+        return {
+            hasActiveLadder: true,
+            pivotDigit: pivotDigit,
+            stairSequence: [pivotDigit, ...afterNums],
+            stairBigSmall: afterSizeTags,
+            stairColors: afterColorTags,
+            signal: signal,
+            ladderLabel: label,
+            matchedPastLadderCount: matchedPastCount,
+            predictedDigit: predDigit,
+            colorHint: pastFollowColors.length > 0 ? `कलर फ्लो: ${pastFollowColors[0]}` : `R/G: ${rgStr}`
+        };
+    }
+
+    /* ==========================================================================
+       ADVANCED STAIR LADDER BRAIN & HOT NUMBERS ALGORITHM
+       ========================================================================== */
+    function analyzeSmartLadderEngine(recentNums) {
+        let ladderHitDigit = null;
+        let ladderSubText = "सीढ़ी हॉट";
+
+        let primaryFlow = analyzeZeroFiveLadderPrimaryFlow(recentNums);
+
+        if (currentBuildingLadder && currentBuildingLadder.sequence && currentBuildingLadder.sequence.length > 0) {
+            let pool = currentBuildingLadder.pivot === 0 ? ladderVault_0 : ladderVault_5;
+            let seq = currentBuildingLadder.sequence;
+            let len = seq.length;
+
+            for (let rawSaved of pool) {
+                let saved = normalizeLadderEntry(rawSaved);
+                let sSeq = saved.sequence || [];
+                if (sSeq.length > len && sSeq.slice(0, len).join("-") === seq.join("-")) {
+                    ladderHitDigit = sSeq[len];
+                    let sBS = saved.sizeFlow ? saved.sizeFlow.join("-") : "";
+                    let sRG = saved.colorFlow ? saved.colorFlow.join("-") : "";
+                    ladderSubText = `${currentBuildingLadder.pivot} सीढ़ी (${sBS}/${sRG}➔#${ladderHitDigit})`;
+                    break;
+                }
+            }
+
+            if (ladderHitDigit === null) {
+                ladderHitDigit = primaryFlow.predictedDigit !== undefined
+                    ? primaryFlow.predictedDigit
+                    : ((seq[seq.length - 1] + (currentBuildingLadder.pivot === 0 ? 2 : 3)) % 10);
+                let curBS = currentBuildingLadder.sizeFlow ? currentBuildingLadder.sizeFlow.join("-") : "";
+                ladderSubText = `${currentBuildingLadder.pivot} सीढ़ी (${curBS || "फ्लो"})`;
+            }
+        } else {
+            if (recentNums && recentNums.length >= 2) {
+                let diff = Math.abs(recentNums[0] - recentNums[1]);
+                ladderHitDigit = (recentNums[0] + diff + 1) % 10;
+                ladderSubText = `सीढ़ी पिवट स्टेप`;
+            } else {
+                ladderHitDigit = 6;
+                ladderSubText = `सीढ़ी डिफ़ॉल्ट`;
+            }
+        }
+
+        predictedNextLadderDigit = ladderHitDigit;
+
+        let memoryHitDigit = null;
+        let memorySubText = "मेमोरी हॉट";
+
+        if (recentNums && recentNums.length >= 1) {
+            let n1 = recentNums[0];
+            let nextHits = [];
+            for (let i = 0; i < permanentImmortalVault.length - 1; i++) {
+                if (permanentImmortalVault[i + 1].num === n1) {
+                    nextHits.push(permanentImmortalVault[i].num);
+                }
+            }
+            if (nextHits.length > 0) {
+                memoryHitDigit = nextHits[0];
+                let hitsCount = nextHits.length;
+                let hitCat = memoryHitDigit >= 5 ? "BIG" : "SMALL";
+                let hitCol = getColorTagShort(memoryHitDigit);
+                memorySubText = `${hitCat}/${hitCol} (${hitsCount}x) हिट`;
+            }
+        }
+
+        if (memoryHitDigit === null) {
+            memoryHitDigit = ladderHitDigit;
+            memorySubText = `अमर मेमोरी सिंक`;
+        }
+
+        predictedNextMemoryDigit = memoryHitDigit;
+
+        return {
+            ladderDigit: ladderHitDigit,
+            ladderSub: ladderSubText,
+            memoryDigit: memoryHitDigit,
+            memorySub: memorySubText,
+            primaryFlow: primaryFlow
+        };
+    }
+
+    function updateHotNumbersZoneUI(analysis) {
+        let ladderBadge = document.getElementById('hotLadderNumBadge');
+        let memoryBadge = document.getElementById('hotMemoryNumBadge');
+        let ladderSub = document.getElementById('hotLadderSubLabel');
+        let memorySub = document.getElementById('hotMemorySubLabel');
+
+        let ladderData = analyzeSmartLadderEngine(
+            (historyData.length > 0 ? historyData : permanentImmortalVault).map(h => h.num).slice(0, 25)
+        );
+
+        let hotLadderVal = ladderData.ladderDigit;
+        let hotMemoryVal = ladderData.memoryDigit;
+
+        if (ladderBadge) ladderBadge.innerText = `#${hotLadderVal}`;
+        if (memoryBadge) memoryBadge.innerText = `#${hotMemoryVal}`;
+        if (ladderSub) ladderSub.innerText = ladderData.ladderSub;
+        if (memorySub) memorySub.innerText = ladderData.memorySub;
+
+        let bStatus = document.getElementById('bottomLiveTerminalStatus');
+        if (bStatus) {
+            bStatus.innerText = `v112.1 JACKPOT • अगला सिग्नल: ${currentSignal}`;
+        }
+    }
+
+    function checkRepeatedLadderPattern(pivot, seqArr) {
+        let pool = pivot === 0 ? ladderVault_0 : ladderVault_5;
+        if (!seqArr || seqArr.length < 2 || !pool || pool.length === 0) return null;
+
+        let curKey = seqArr.join("-");
+        let exactMatch = pool.find(item => item.sequence && item.sequence.join("-") === curKey);
+        if (exactMatch) {
+            return `🎯 ${pivot} सीढ़ी मैच (${seqArr.join("→")})`;
+        }
+
+        let prefix2 = seqArr.slice(0, 2).join("-");
+        let prefixMatch = pool.find(item => item.sequence && item.sequence.slice(0, 2).join("-") === prefix2);
+        if (prefixMatch) {
+            return `⚡ ${pivot} सीढ़ी शुरुआती मैच (${seqArr.slice(0, 2).join("→")})`;
+        }
+        return null;
+    }
+
+    function isLadderSequenceAlreadyCaptured(pool, seqArr) {
+        if (!Array.isArray(pool) || !Array.isArray(seqArr) || seqArr.length === 0) return false;
+        let curKey = seqArr.join("-");
+        let revKey = [...seqArr].reverse().join("-");
+        return pool.some(entry => {
+            if (!entry || !Array.isArray(entry.sequence)) return false;
+            let eKey = entry.sequence.join("-");
+            let eRevKey = [...entry.sequence].reverse().join("-");
+            return (
+                eKey === curKey ||
+                eRevKey === curKey ||
+                eKey === revKey ||
+                eKey.startsWith(curKey + "-")
+            );
+        });
+    }
+
+    function processSeparateLadderTracking(num, outcome) {
+        let sTag = getSizeTagShort(num);
+        let cTag = getColorTagShort(num);
+
+        if (num === 0 || num === 5) {
+            if (currentBuildingLadder && currentBuildingLadder.sequence.length > 0) {
+                let targetVault = currentBuildingLadder.pivot === 0 ? ladderVault_0 : ladderVault_5;
+                if (!isLadderSequenceAlreadyCaptured(targetVault, currentBuildingLadder.sequence)) {
+                    targetVault.unshift(normalizeLadderEntry({
+                        pivot: currentBuildingLadder.pivot,
+                        sequence: [...currentBuildingLadder.sequence],
+                        sizeFlow: [...currentBuildingLadder.sizeFlow],
+                        colorFlow: [...currentBuildingLadder.colorFlow],
+                        outcomes: [...currentBuildingLadder.outcomes],
+                        timestamp: currentBuildingLadder.timestamp
+                    }));
+                }
+            }
+
+            currentBuildingLadder = {
+                pivot: num,
+                sequence: [num],
+                sizeFlow: [sTag],
+                colorFlow: [cTag],
+                outcomes: [outcome],
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            let poolNow = num === 0 ? ladderVault_0 : ladderVault_5;
+            if (poolNow.length > 0) {
+                latestPatternMatchNotice = `📌 ${num} सीढ़ी शुरू (${poolNow.length} अद्वितीय पैटर्न कैद • डुप्लीकेट मुक्त)`;
+            } else {
+                latestPatternMatchNotice = `🧠 ${num} सीढ़ी में नया पैटर्न (अंक + B/S + R/G) कैद हो रहा है`;
+            }
+        } else if (currentBuildingLadder) {
+            currentBuildingLadder.sequence.push(num);
+            currentBuildingLadder.sizeFlow.push(sTag);
+            currentBuildingLadder.colorFlow.push(cTag);
+            currentBuildingLadder.outcomes.push(outcome);
+
+            let liveVault = currentBuildingLadder.pivot === 0 ? ladderVault_0 : ladderVault_5;
+            let liveKey = currentBuildingLadder.sequence.join("-");
+            let snapshotEntry = normalizeLadderEntry({
+                pivot: currentBuildingLadder.pivot,
+                sequence: [...currentBuildingLadder.sequence],
+                sizeFlow: [...currentBuildingLadder.sizeFlow],
+                colorFlow: [...currentBuildingLadder.colorFlow],
+                outcomes: [...currentBuildingLadder.outcomes],
+                timestamp: currentBuildingLadder.timestamp
+            });
+
+            if (liveVault.length > 0 && liveVault[0] && Array.isArray(liveVault[0].sequence)) {
+                let topKey = liveVault[0].sequence.join("-");
+                if (liveKey.startsWith(topKey + "-") && !isLadderSequenceAlreadyCaptured(liveVault.slice(1), currentBuildingLadder.sequence)) {
+                    liveVault[0] = snapshotEntry;
+                } else if (!isLadderSequenceAlreadyCaptured(liveVault, currentBuildingLadder.sequence)) {
+                    liveVault.unshift(snapshotEntry);
+                }
+            } else if (!isLadderSequenceAlreadyCaptured(liveVault, currentBuildingLadder.sequence)) {
+                liveVault.unshift(snapshotEntry);
+            }
+
+            let matchedMsg = checkRepeatedLadderPattern(currentBuildingLadder.pivot, currentBuildingLadder.sequence);
+            if (matchedMsg) {
+                latestPatternMatchNotice = matchedMsg + " (नया पैटर्न सुरक्षित, डुप्लीकेट रोका गया)";
+            } else {
+                latestPatternMatchNotice = `🧠 ${currentBuildingLadder.pivot} सीढ़ी: [${currentBuildingLadder.sequence.join("→")}] • B/S:${currentBuildingLadder.sizeFlow.join("-")} • R/G:${currentBuildingLadder.colorFlow.join("-")}`;
+            }
+        }
+
+        saveLadderVaults();
+        renderLadderVaultsUI();
+    }
+
+    function formatLadderRowHtml(rawEntry, badgePrefix, isLive = false) {
+        let l = normalizeLadderEntry(rawEntry);
+        let seqStr = l.sequence ? l.sequence.join("→") : "";
+        let bsStr = l.sizeFlow ? l.sizeFlow.join("-") : "";
+        let rgStr = l.colorFlow ? l.colorFlow.join("-") : "";
+        let colorStyle = isLive ? "color:var(--neon-yellow);" : (l.pivot === 0 ? "color:var(--neon-bright-green);" : "color:#d8b4fe;");
+        let borderStyle = isLive ? "style='border-color:var(--neon-yellow);'" : "";
+        let timeLabel = isLive ? "LIVE" : (l.timestamp || "");
+
+        return `
+            <div class="ladder-item-row" ${borderStyle}>
+                <div class="ladder-item-top">
+                    <span class="ladder-seq-text" style="${colorStyle}">${badgePrefix}: ${seqStr}</span>
+                    <span class="ladder-time-tag">${timeLabel}</span>
+                </div>
+                <div class="ladder-subflow-meta">
+                    <span>B/S: <b style="color:#67e8f9;">${bsStr}</b></span> • <span>R/G/V: <b style="color:#fde68a;">${rgStr}</b></span>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderLadderVaultsUI() {
+        let list0 = document.getElementById('ladderVault0List');
+        let list5 = document.getElementById('ladderVault5List');
+        let badge0 = document.getElementById('countBadge0');
+        let badge5 = document.getElementById('countBadge5');
+        let statsEl = document.getElementById('drawerMemoryStats');
+        let btnLabel = document.getElementById('privateVaultBtnLabel');
+        let alertBanner = document.getElementById('patternMatchAlertBanner');
+
+        if (badge0) badge0.innerText = `${ladderVault_0.length} सीढ़ियाँ`;
+        if (badge5) badge5.innerText = `${ladderVault_5.length} सीढ़ियाँ`;
+        if (statsEl) statsEl.innerText = `0: ${ladderVault_0.length} | 5: ${ladderVault_5.length}`;
+        if (btnLabel) btnLabel.innerText = `0/5 (${ladderVault_0.length + ladderVault_5.length})`;
+        if (alertBanner) alertBanner.innerText = latestPatternMatchNotice;
+
+        if (list0) {
+            let rows0 = [];
+            if (currentBuildingLadder && currentBuildingLadder.pivot === 0) {
+                rows0.push(formatLadderRowHtml(currentBuildingLadder, "● चालू", true));
+            }
+            ladderVault_0.forEach((l, idx) => {
+                rows0.push(formatLadderRowHtml(l, `#${ladderVault_0.length - idx}`, false));
+            });
+            list0.innerHTML = rows0.length > 0
+                ? rows0.join('')
+                : `<div style="font-size:10px; color:var(--text-muted);">कोई 0 सीढ़ी दर्ज नहीं</div>`;
+        }
+
+        if (list5) {
+            let rows5 = [];
+            if (currentBuildingLadder && currentBuildingLadder.pivot === 5) {
+                rows5.push(formatLadderRowHtml(currentBuildingLadder, "● चालू", true));
+            }
+            ladderVault_5.forEach((l, idx) => {
+                rows5.push(formatLadderRowHtml(l, `#${ladderVault_5.length - idx}`, false));
+            });
+            list5.innerHTML = rows5.length > 0
+                ? rows5.join('')
+                : `<div style="font-size:10px; color:var(--text-muted);">कोई 5 सीढ़ी दर्ज नहीं</div>`;
+        }
+    }
+
+    function analyzeLast3To4Rounds(recentNums) {
+        if (!recentNums || recentNums.length === 0) {
+            return {
+                roundsWindow: [],
+                hasZeroOrFive: false,
+                zeroFiveDigits: [],
+                signal: "BIG",
+                confidence: 88,
+                lapName: "5/0 Ladder + B/S + R/G Match",
+                insightText: "0/5 सीढ़ी और स्मार्ट ज़िग-ज़ैग मिलान सक्रिय",
+                watchBadge: "0/5 स्कैन"
+            };
+        }
+
+        let slice5NewestFirst = recentNums.slice(0, 5);
+        let chrono5 = [...slice5NewestFirst].reverse();
+        let cats5 = chrono5.map(n => n >= 5 ? "BIG" : "SMALL");
+
+        let zeroFiveDigits = chrono5.filter(n => n === 0 || n === 5);
+        let hasZeroOrFive = zeroFiveDigits.length > 0;
+
+        let roundsWindow = chrono5.map((num, idx) => ({
+            stepLabel: `R-${chrono5.length - idx}`,
+            num: num,
+            cat: num >= 5 ? "BIG" : "SMALL",
+            colTag: getColorTagShort(num),
+            is05: (num === 0 || num === 5)
+        }));
+
+        let watchBadge = hasZeroOrFive
+            ? `🎯 0/5: [${zeroFiveDigits.join(", ")}]`
+            : "🔒 0/5 नज़र";
+
+        let ladderPrimary = analyzeZeroFiveLadderPrimaryFlow(recentNums);
+        let patRef = detectChartPatternReference(cats5);
+
+        let lockedTrendCat = ladderPrimary.hasActiveLadder
+            ? ladderPrimary.signal
+            : (patRef.nextSuggested || cats5[cats5.length - 1]);
+
+        let n = chrono5.length;
+        let lastNum = chrono5[n - 1];
+        let lastCat = cats5[n - 1];
+        let prevCat = n >= 2 ? cats5[n - 2] : lastCat;
+
+        if ((lastNum === 0 || lastNum === 5) && n >= 2 && prevCat !== lastCat) {
+            let sig05 = ladderPrimary.hasActiveLadder ? ladderPrimary.signal : lastCat;
+            sig05 = applyAutoSelfLearningDecision(sig05, recentNums).signal;
+            return {
+                roundsWindow,
+                hasZeroOrFive,
+                zeroFiveDigits,
+                signal: sig05,
+                confidence: 93,
+                lapName: ladderPrimary.ladderLabel,
+                insightText: `🔄 ${lastNum} सीढ़ी फ्लो ➔ ${sig05} (${patRef.summary})`,
+                watchBadge
+            };
+        }
+
+        if (n >= 4) {
+            let p4 = cats5[n - 4], p3 = cats5[n - 3], p2 = cats5[n - 2], p1 = cats5[n - 1];
+            if (p4 === p3 && p3 !== p2 && p2 !== p1) {
+                let nextZigZagSig = ladderPrimary.hasActiveLadder
+                    ? ladderPrimary.signal
+                    : ((p1 === "BIG") ? "SMALL" : "BIG");
+                nextZigZagSig = applyAutoSelfLearningDecision(nextZigZagSig, recentNums).signal;
+                return {
+                    roundsWindow,
+                    hasZeroOrFive,
+                    zeroFiveDigits,
+                    signal: nextZigZagSig,
+                    confidence: 92,
+                    lapName: ladderPrimary.ladderLabel,
+                    insightText: `🔀 ${patRef.summary} ➔ ${nextZigZagSig}`,
+                    watchBadge
+                };
+            }
+        }
+
+        let streakEnd = 1;
+        for (let i = n - 2; i >= 0; i--) {
+            if (cats5[i] === lastCat) streakEnd++;
+            else break;
+        }
+
+        let finalWindowSig = applyAutoSelfLearningDecision(lockedTrendCat, recentNums).signal;
+
+        if (streakEnd >= 2) {
+            return {
+                roundsWindow,
+                hasZeroOrFive,
+                zeroFiveDigits,
+                signal: finalWindowSig,
+                confidence: 91,
+                lapName: ladderPrimary.ladderLabel,
+                insightText: `🔒 ${patRef.summary} • 0/5 फ्लो ➔ ${finalWindowSig}`,
+                watchBadge
+            };
+        }
+
+        return {
+            roundsWindow,
+            hasZeroOrFive,
+            zeroFiveDigits,
+            signal: finalWindowSig,
+            confidence: 90,
+            lapName: ladderPrimary.ladderLabel,
+            insightText: `🔒 ${patRef.summary} ➔ ${finalWindowSig}`,
+            watchBadge
+        };
+    }
+
+    function renderLast4RoundsStrip(roundAnalysis) {
+        const grid = document.getElementById('last4RoundsGrid');
+        const insightEl = document.getElementById('roundsPatternInsightText');
+        const watchBadgeEl = document.getElementById('rounds05WatchBadge');
+
+        if (watchBadgeEl && roundAnalysis.watchBadge) {
+            watchBadgeEl.innerText = roundAnalysis.watchBadge;
+        }
+        if (insightEl && roundAnalysis.insightText) {
+            insightEl.innerText = roundAnalysis.insightText;
+        }
+        if (!grid) return;
+
+        let items = roundAnalysis.roundsWindow || [];
+        if (items.length === 0) {
+            grid.innerHTML = `<div class="round-period-pill" style="grid-column: span 5;">
+                <span class="round-pill-label">4–5 राउंड</span>
+                <span class="round-pill-num">--</span>
+                <span class="round-pill-cat" style="color:var(--neon-cyan);">लाइव डेटा प्रतीक्षा</span>
+            </div>`;
+            return;
+        }
+
+        grid.innerHTML = items.map(r => {
+            let catColor = r.cat === "BIG" ? "var(--neon-bright-green)" : "#fb7185";
+            let pivotTag = r.is05 ? ` 0/5` : ` ${r.colTag || ""}`;
+            return `<div class="round-period-pill ${r.is05 ? 'pivot-highlight' : ''}">
+                <span class="round-pill-label">${r.stepLabel}${pivotTag}</span>
+                <span class="round-pill-num" style="color:${r.is05 ? 'var(--neon-yellow)' : '#fff'};">${r.num}</span>
+                <span class="round-pill-cat" style="color:${catColor};">${r.cat}</span>
+            </div>`;
+        }).join('');
+    }
+
+    function detectFiveZeroTrendShift(recentNums) {
+        if (!recentNums || recentNums.length < 2) {
+            return { shifted: false, shiftType: null, signal: null, note: "" };
+        }
+        let latest = recentNums[0];
+        let prev = recentNums[1];
+
+        if (prev === 5 && latest === 0) {
+            let afterZero = recentNums.length > 2 ? (recentNums[2] >= 5 ? "BIG" : "SMALL") : null;
+            let shiftSig = afterZero === "BIG" ? "SMALL" : "BIG";
+            shiftSig = applyAutoSelfLearningDecision(shiftSig, recentNums).signal;
+            return {
+                shifted: true,
+                shiftType: "5 ➔ 0",
+                signal: shiftSig,
+                note: `5 ➔ 0 सीढ़ी शिफ्ट ➔ ${shiftSig}`
+            };
+        }
+
+        if (prev === 0 && latest === 5) {
+            let afterFive = recentNums.length > 2 ? (recentNums[2] >= 5 ? "BIG" : "SMALL") : null;
+            let shiftSig = afterFive === "SMALL" ? "BIG" : "SMALL";
+            shiftSig = applyAutoSelfLearningDecision(shiftSig, recentNums).signal;
+            return {
+                shifted: true,
+                shiftType: "0 ➔ 5",
+                signal: shiftSig,
+                note: `0 ➔ 5 सीढ़ी शिफ्ट ➔ ${shiftSig}`
+            };
+        }
+
+        if (recentNums.length >= 3) {
+            let n2 = recentNums[2], n1 = recentNums[1], n0 = recentNums[0];
+            if ((n2 === 5 && n1 === 0) || (n2 === 0 && n1 === 5)) {
+                let dirLabel = `${n2} ➔ ${n1}`;
+                let cat0 = n0 >= 5 ? "BIG" : "SMALL";
+                cat0 = applyAutoSelfLearningDecision(cat0, recentNums).signal;
+                return {
+                    shifted: true,
+                    shiftType: `${dirLabel}`,
+                    signal: cat0,
+                    note: `${dirLabel} सीढ़ी ➔ ${cat0}`
+                };
+            }
+        }
+
+        return { shifted: false, shiftType: null, signal: null, note: "" };
+    }
+
+    function evaluatePairConfirmation(recentNums) {
+        if (!recentNums || recentNums.length === 0) {
+            return { confirmed: false, signal: null, pairCode: null, mode: null, targetDigit: null };
+        }
+
+        let last1 = recentNums[0];
+        let last2 = recentNums.length > 1 ? recentNums[1] : null;
+
+        if (last2 !== null) {
+            let forwardPair = `${last2}${last1}`;
+            let reversePair = `${last1}${last2}`;
+
+            if (BIG_PAIR_SET.has(forwardPair)) {
+                return { confirmed: true, signal: "BIG", pairCode: forwardPair, mode: "FORWARD", targetDigit: last1 };
+            }
+            if (BIG_PAIR_SET.has(reversePair)) {
+                return { confirmed: true, signal: "BIG", pairCode: `${reversePair} (Rev)`, mode: "REVERSE", targetDigit: last1 };
+            }
+
+            if (SMALL_PAIR_SET.has(forwardPair)) {
+                return { confirmed: true, signal: "SMALL", pairCode: forwardPair, mode: "FORWARD", targetDigit: last1 };
+            }
+            if (SMALL_PAIR_SET.has(reversePair)) {
+                return { confirmed: true, signal: "SMALL", pairCode: `${reversePair} (Rev)`, mode: "REVERSE", targetDigit: last1 };
+            }
+        }
+
+        if (last1 >= 6) {
+            let strLast1 = String(last1);
+            for (let p of BIG_PAIR_SET) {
+                if (p.startsWith(strLast1) || p.endsWith(strLast1)) {
+                    return { confirmed: true, signal: "BIG", pairCode: p, mode: "SINGLE_PAIR", targetDigit: last1 };
+                }
+            }
+        }
+        if (last1 <= 3) {
+            let strLast1 = String(last1);
+            for (let p of SMALL_PAIR_SET) {
+                if (p.startsWith(strLast1) || p.endsWith(strLast1)) {
+                    return { confirmed: true, signal: "SMALL", pairCode: p, mode: "SINGLE_PAIR", targetDigit: last1 };
+                }
+            }
+        }
+
+        return { confirmed: false, signal: null, pairCode: null, mode: null, targetDigit: null };
+    }
+
+    class ImmortalVaultManager {
+        constructor() {
+            this.loadVault();
+        }
+
+        loadVault() {
+            let savedData = localStorage.getItem('king_akr_immortal_deep_archive_v103') || localStorage.getItem('immortal_vault_data');
+            if (savedData) {
+                try {
+                    let parsed = JSON.parse(savedData);
+                    this.vault = parsed.map(item => ({
+                        number: item.number !== undefined ? item.number : item.num,
+                        type: item.type || ((item.num >= 5) ? "BIG" : "SMALL"),
+                        colorType: item.colorType || getDigitColorCategory(item.number !== undefined ? item.number : item.num),
+                        signal: item.signal || "BIG",
+                        status: item.status || item.outcome || "SAVED",
+                        timestamp: item.timestamp || "अमर"
+                    }));
+                } catch(e) {
+                    this.vault = [];
+                }
+            } else {
+                this.vault = [];
+            }
+        }
+
+        recordSafeRound(number, signal, status) {
+            let record = {
+                number: number,
+                type: number >= 5 ? "BIG" : "SMALL",
+                colorType: getDigitColorCategory(number),
+                signal: signal,
+                status: status,
+                timestamp: new Date().toLocaleTimeString()
+            };
+            this.vault.unshift(record);
+            if (this.vault.length > 500) this.vault.pop();
+            localStorage.setItem('immortal_vault_data', JSON.stringify(this.vault));
+        }
+
+        getBestImmortalTrendMatch(recentCats, nextSignal) {
+            let immortalSource = (permanentImmortalVault && permanentImmortalVault.length > 0)
+                ? permanentImmortalVault.map(x => x.num)
+                : this.vault.map(x => x.number);
+
+            let pastNums = immortalSource.slice(2);
+            let pastCats = pastNums.map(n => n >= 5 ? "BIG" : "SMALL");
+
+            let streaks = [];
+            if (pastCats.length >= 1) {
+                let runCat = pastCats[0];
+                let runLen = 1;
+                for (let i = 1; i < pastCats.length; i++) {
+                    if (pastCats[i] === runCat) {
+                        runLen++;
+                    } else {
+                        streaks.push({ cat: runCat, len: runLen });
+                        runCat = pastCats[i];
+                        runLen = 1;
+                    }
+                }
+                streaks.push({ cat: runCat, len: runLen });
+            }
+
+            let bestStreaks = streaks.filter(s => s.len >= 2);
+            if (bestStreaks.length === 0 && streaks.length > 0) {
+                bestStreaks = streaks;
+            }
+
+            if (bestStreaks.length === 0) {
+                let fallbackCat = nextSignal || "BIG";
+                return {
+                    mainText: `${fallbackCat} (9x)`,
+                    subText: `अमर मेमोरी (${immortalSource.length})`,
+                    chanceBadge: "⚡ मेमोरी",
+                    isHighChance: false
+                };
+            }
+
+            let bestOverall = bestStreaks.reduce((best, cur) => (cur.len > best.len ? cur : best), bestStreaks[0]);
+            let matchingNextStreak = nextSignal
+                ? bestStreaks.filter(s => s.cat === nextSignal).sort((a, b) => b.len - a.len)[0]
+                : null;
+
+            let chosen = matchingNextStreak || bestOverall;
+            let isMatchedWithNext = Boolean(nextSignal && nextSignal === chosen.cat);
+            let isMatchedWithCurrent = (recentCats.length > 0 && recentCats[0] === chosen.cat);
+
+            if (isMatchedWithNext && isMatchedWithCurrent) {
+                return {
+                    mainText: `${chosen.cat} (${chosen.len}x)`,
+                    subText: `5/0 सीढ़ी + अगला मैच`,
+                    chanceBadge: "⚡ हाई चांस",
+                    isHighChance: true
+                };
+            }
+
+            if (isMatchedWithNext) {
+                return {
+                    mainText: `${chosen.cat} (9x)`,
+                    subText: `5/0 सीढ़ी + अगला मैच`,
+                    chanceBadge: "⚡ हाई चांस",
+                    isHighChance: true
+                };
+            }
+
+            return {
+                mainText: `${chosen.cat} (9x)`,
+                subText: `5/0 सीढ़ी + अगला मैच`,
+                chanceBadge: "⚡ हाई चांस",
+                isHighChance: true
+            };
+        }
+
+        getDeepHistoricalTransition(currentNum) {
+            let matches = [];
+            for (let i = 0; i < this.vault.length - 1; i++) {
+                if (this.vault[i + 1].number === currentNum) {
+                    matches.push(this.vault[i].number);
+                }
+            }
+            if (matches.length > 0) {
+                let lastFollowed = matches[0];
+                let type = lastFollowed >= 5 ? "BIG" : "SMALL";
+                let colShort = getColorTagShort(lastFollowed);
+                return `#${currentNum} के बाद #${lastFollowed} (${type}/${colShort}) • 0/5 सीढ़ी सिंक`;
+            }
+            return `#${currentNum} (${getSizeTagShort(currentNum)}/${getColorTagShort(currentNum)}) मेमोरी व 0/5 सीढ़ी में दर्ज`;
+        }
+
+        analyzePostPivotBehavior(recentNums, recentCats) {
+            let pivotIdx = -1;
+            for (let i = 0; i < recentNums.length; i++) {
+                if (recentNums[i] === 0 || recentNums[i] === 5) {
+                    pivotIdx = i;
+                    break;
+                }
+            }
+            if (pivotIdx === -1) return { activePivot: false, lapName: "5/0 Ladder + B/S + R/G Match" };
+
+            let pivotDigit = recentNums[pivotIdx];
+            let runNums = recentNums.slice(0, pivotIdx).reverse();
+            let runCats = runNums.map(n => n >= 5 ? "BIG" : "SMALL");
+            let runDisplay = runNums.length > 0 ? `${pivotDigit} ➔ [${runNums.join("→")}]` : `${pivotDigit} ➔ 0/5`;
+
+            if (runNums.length === 0) {
+                let defaultSig = pivotDigit === 5 ? "BIG" : "SMALL";
+                defaultSig = applyAutoSelfLearningDecision(defaultSig, recentNums).signal;
+                return {
+                    activePivot: true,
+                    pivotDigit: pivotDigit,
+                    lapName: `${pivotDigit} ➔ 0/5 सीढ़ी`,
+                    confirmedSignal: defaultSig,
+                    confidence: 90,
+                    statusText: `🔮 ${pivotDigit} सीढ़ी ➔ ${defaultSig}`
+                };
+            }
+
+            let bigInRun = runCats.filter(c => c === "BIG").length;
+            let smallInRun = runCats.filter(c => c === "SMALL").length;
+
+            if (runCats.length >= 2 && runCats[runCats.length - 1] === runCats[runCats.length - 2]) {
+                let cSig = applyAutoSelfLearningDecision(runCats[runCats.length - 1], recentNums).signal;
+                return {
+                    activePivot: true,
+                    pivotDigit: pivotDigit,
+                    lapName: `${runDisplay}`,
+                    confirmedSignal: cSig,
+                    confidence: 93,
+                    statusText: `🚀 ${runDisplay} ➔ ${cSig}`
+                };
+            }
+
+            let leanDir = bigInRun >= smallInRun ? "BIG" : "SMALL";
+            leanDir = applyAutoSelfLearningDecision(leanDir, recentNums).signal;
+            return {
+                activePivot: true,
+                pivotDigit: pivotDigit,
+                lapName: `${runDisplay}`,
+                confirmedSignal: leanDir,
+                confidence: 90,
+                statusText: `⚡ ${runDisplay} ➔ ${leanDir}`
+            };
+        }
+    }
+
+    const vaultManager = new ImmortalVaultManager();
+
+    let audioCtx = null;
+
+    function initAudioContext() {
+        if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+                audioCtx = new AudioContextClass();
+            }
+        }
+    }
+
+    function triggerAudioBeep(freq = 440, type = 'sine', duration = 0.15) {
+        try {
+            initAudioContext();
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch(e) {}
+    }
+
+    function playWinFanfareSound() {
+        triggerAudioBeep(587.33, 'triangle', 0.15);
+        setTimeout(() => triggerAudioBeep(783.99, 'triangle', 0.16), 110);
+        setTimeout(() => triggerAudioBeep(1046.50, 'sine', 0.24), 220);
+        setTimeout(() => triggerAudioBeep(1318.51, 'triangle', 0.34), 340);
+    }
+
+    function speakFast(text) {
+        if (!isSpeakerActive || !('speechSynthesis' in window)) return;
+        try {
+            window.speechSynthesis.cancel();
+            let utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'hi-IN';
+            utterance.rate = 1.25;
+            window.speechSynthesis.speak(utterance);
+        } catch(e) {}
+    }
+
+    function speakTransitionInfo() {
+        let tText = document.getElementById('lastTransitionText').innerText;
+        speakFast(tText);
+    }
+
+    function speakMentorAdvice() {
+        let advText = document.getElementById('mentorAdviceText').innerText;
+        speakFast(advText);
+    }
+
+    function updatePsychologyMentor() {
+        let mentorTextElem = document.getElementById('mentorAdviceText');
+        let levelTagElem = document.getElementById('mentorLevelTag');
+
+        if (currentLevel === 1) {
+            levelTagElem.innerText = "L1 सेफ";
+            levelTagElem.style.color = "var(--neon-bright-green)";
+            mentorTextElem.innerText = `"बॉस, टेंशन मत लो! 5/0 सीढ़ी (B/S + R/G) और स्मार्ट ज़िग-ज़ैग लॉक है — L1 सेफ एंट्री लगाओ!"`;
+        } else if (currentLevel === 2) {
+            levelTagElem.innerText = "L2 रिकवरी";
+            levelTagElem.style.color = "var(--neon-yellow)";
+            mentorTextElem.innerText = `"बॉस, लेवेल 2 है — पिछली ग़लती खुद से सीखकर नया मिलान सेट है!"`;
+        } else {
+            levelTagElem.innerText = `L${currentLevel} शील्ड`;
+            levelTagElem.style.color = "#fb7185";
+            mentorTextElem.innerText = `"बॉस, अमर मेमोरी, 0/5 सीढ़ी व सेल्फ़-लर्निंग साथ है!"`;
+        }
+    }
+
+    function toggleMasterSpeaker() {
+        const spkBtn = document.getElementById('masterSpeakerBtn');
+        const spkIcon = document.getElementById('speakerIconStatus');
+        const spkText = document.getElementById('speakerTextStatus');
+
+        isSpeakerActive = !isSpeakerActive;
+
+        if (isSpeakerActive) {
+            spkBtn.className = "master-btn speaker-master-on";
+            spkIcon.innerText = "🔊";
+            spkText.innerText = "स्पीकर: चालू";
+        } else {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            spkBtn.className = "master-btn speaker-master-off";
+            spkIcon.innerText = "🔇";
+            spkText.innerText = "स्पीकर: बंद";
+        }
+    }
+
+    function speakCurrentSignal() {
+        if (isGameLockedForWithdrawal) {
+            speakFast("विड्रॉल लॉक एक्टिव है।");
+            return;
+        }
+        speakFast(`मेमोरी ${previousTrendText}, अगला ${currentSignal}।`);
+    }
+
+    function speakPredictionSummary() {
+        if (isGameLockedForWithdrawal) {
+            speakFast("विड्रॉल लॉक एक्टिव है।");
+            return;
+        }
+        let analysis = analyzeSmartBrain();
+        speakFast(`मेमोरी ${analysis.prevTrendMain}, अगला ${analysis.signal}।`);
+    }
+
+    function speakMarketFlowDetails() {
+        let mood = document.getElementById('flowGameMood').innerText;
+        speakFast(`मार्केट ${mood}`);
+    }
+
+    function speakAllNumbersCondition() {
+        speakFast("5 और 0 की सीढ़ी में नया पैटर्न, स्मार्ट ज़िग-ज़ैग फ़िल्टर और स्लो-मोशन कलर सिस्टम सक्रिय है।");
+    }
+
+    function setTimerDuration(mins, btnElement) {
+        selectedTimerMinutes = mins;
+        timeRemainingSeconds = Math.round(mins * 60);
+
+        document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
+
+        document.getElementById('mindlockTitle').innerText = `⏱️ टाइमर: ${mins} मि`;
+        triggerAudioBeep(650, 'sine', 0.1);
+    }
+
+    function startCustomTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        let totalSecs = Math.max(1, Math.round(selectedTimerMinutes * 60));
+        timeRemainingSeconds = totalSecs;
+
+        let fillBar = document.getElementById('mindlockFillBar');
+        let titleDiv = document.getElementById('mindlockTitle');
+
+        triggerAudioBeep(750, 'sine', 0.2);
+
+        timerInterval = setInterval(() => {
+            timeRemainingSeconds--;
+            let pct = Math.max(0, (timeRemainingSeconds / totalSecs) * 100);
+            if (fillBar) fillBar.style.width = `${pct}%`;
+
+            let minsDisp = Math.floor(timeRemainingSeconds / 60);
+            let secsDisp = timeRemainingSeconds % 60;
+            if (titleDiv) titleDiv.innerText = `⏱️ ${minsDisp}:${secsDisp < 10 ? '0' : ''}${secsDisp}`;
+
+            if (timeRemainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                if (titleDiv) titleDiv.innerText = `⏱️ पूरा`;
+                triggerAudioBeep(950, 'square', 0.4);
+            }
+        }, 1000);
+    }
+
+    function triggerMatrixSpinners() {
+        let wheel = document.getElementById('spinnerWheel');
+        let splitBox = document.getElementById('dualPredictionSplit');
+
+        if (wheel && splitBox) {
+            splitBox.style.display = 'none';
+            wheel.style.display = 'block';
+            wheel.classList.add('spin-anim');
+
+            setTimeout(() => {
+                wheel.classList.remove('spin-anim');
+                wheel.style.display = 'none';
+                splitBox.style.display = 'grid';
+            }, 350);
+        }
+    }
+
+    function triggerWinEpicAnimation() {
+        playWinFanfareSound();
+        triggerCelebrationFireworks();
+
+        const overlay = document.getElementById('winScreenOverlay');
+        const shockwave = document.getElementById('winShockwaveRing');
+
+        if (overlay) {
+            overlay.classList.remove('active-win-fx');
+            void overlay.offsetWidth;
+            overlay.classList.add('active-win-fx');
+            setTimeout(() => overlay.classList.remove('active-win-fx'), 1250);
+        }
+
+        if (shockwave) {
+            shockwave.classList.remove('burst');
+            void shockwave.offsetWidth;
+            shockwave.classList.add('burst');
+            setTimeout(() => shockwave.classList.remove('burst'), 980);
+        }
+    }
+
+    function triggerCelebrationFireworks() {
+        const canvas = document.getElementById('confettiCanvas');
+        if (!canvas) return;
+        canvas.style.display = 'block';
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        let colors = ['#34d399', '#fde047', '#67e8f9', '#f472b6', '#c084fc'];
+
+        const origins = [
+            { x: canvas.width * 0.3, y: canvas.height * 0.72 },
+            { x: canvas.width * 0.5, y: canvas.height * 0.68 },
+            { x: canvas.width * 0.7, y: canvas.height * 0.72 }
+        ];
+
+        origins.forEach((origin) => {
+            for (let i = 0; i < 24; i++) {
+                let angle = -Math.PI * (0.2 + Math.random() * 0.6);
+                let speed = 5 + Math.random() * 9;
+                particles.push({
+                    x: origin.x + (Math.random() - 0.5) * 24,
+                    y: origin.y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 1.5 + Math.random() * 1.4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 0.85
+                });
+            }
+        });
+
+        let startTime = Date.now();
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let anyAlive = false;
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.alpha -= 0.022;
+                if (p.alpha > 0) {
+                    anyAlive = true;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+            if (anyAlive && Date.now() - startTime < 1400) {
+                requestAnimationFrame(animateFireworks);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.style.display = 'none';
+            }
+        }
+        animateFireworks();
+    }
+
+    function initBgCanvas() {
+        const canvas = document.getElementById('bgCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const bottomCanvas = document.getElementById('bottomScrollCanvas');
+        const bCtx = bottomCanvas ? bottomCanvas.getContext('2d') : null;
+
+        function syncSizes() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            if (bottomCanvas && bottomCanvas.parentElement) {
+                bottomCanvas.width = Math.max(180, bottomCanvas.parentElement.clientWidth - 24);
+                bottomCanvas.height = 106;
+            }
+        }
+        syncSizes();
+        window.addEventListener('resize', syncSizes);
+
+        const palette = ['#22d3ee', '#fbbf24', '#ec4899', '#34d399', '#c084fc', '#fb923c', '#38bdf8'];
+        const nodes = [];
+        const nodeCount = 54;
+
+        const centers = [
+            { rx: 0.5, ry: 0.34, radScale: 0.34 },
+            { rx: 0.5, ry: 0.72, radScale: 0.42 }
+        ];
+
+        for (let i = 0; i < nodeCount; i++) {
+            const c = centers[i % centers.length];
+            const angle = (Math.PI * 2 * i) / (nodeCount / 2);
+            const ringRadius = 35 + ((i * 19) % 190);
+            nodes.push({
+                center: c,
+                angle: angle,
+                radius: ringRadius,
+                angularSpeed: (0.0014 + (i % 4) * 0.00025) * (i % 2 === 0 ? 1 : -1),
+                drift: (Math.random() - 0.5) * 0.1,
+                dotRadius: 1.4 + (i % 3) * 0.5,
+                color: palette[i % palette.length],
+                x: 0,
+                y: 0
+            });
+        }
+
+        const bottomDots = [];
+        for (let i = 0; i < 26; i++) {
+            bottomDots.push({
+                x: Math.random() * 600,
+                y: Math.random() * 106,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: 1.6 + (i % 3) * 0.5,
+                color: palette[i % palette.length]
+            });
+        }
+
+        let wavePhase = 0;
+
+        function drawBg() {
+            ctx.clearRect(0, 0, width, height);
+            wavePhase += 0.01;
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.angle += n.angularSpeed;
+                n.radius += n.drift;
+                const maxR = Math.max(width, height) * n.center.radScale;
+                if (n.radius > maxR) n.radius = 35;
+                if (n.radius < 28) n.radius = maxR * 0.85;
+
+                const cx = width * n.center.rx;
+                const cy = height * n.center.ry;
+                n.x = cx + Math.cos(n.angle) * n.radius * 1.18;
+                n.y = cy + Math.sin(n.angle) * n.radius * 0.56;
+            }
+
+            ctx.lineWidth = 0.8;
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 125) {
+                        const alpha = (1 - dist / 125) * 0.3;
+                        ctx.save();
+                        ctx.globalAlpha = alpha;
+                        ctx.strokeStyle = nodes[i].color;
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                ctx.save();
+                ctx.globalAlpha = 0.8;
+                ctx.fillStyle = n.color;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.dotRadius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            if (bottomCanvas && bCtx) {
+                const bw = bottomCanvas.width;
+                const bh = bottomCanvas.height;
+                bCtx.clearRect(0, 0, bw, bh);
+
+                const lineColors = ['#22d3ee', '#ec4899', '#fbbf24'];
+                lineColors.forEach((col, idx) => {
+                    bCtx.save();
+                    bCtx.strokeStyle = col;
+                    bCtx.globalAlpha = 0.5;
+                    bCtx.lineWidth = 1.1;
+                    bCtx.beginPath();
+                    for (let x = 0; x <= bw; x += 12) {
+                        const y = bh * 0.5 + Math.sin(x * 0.022 + wavePhase + idx * 1.4) * (16 + idx * 4);
+                        if (x === 0) bCtx.moveTo(x, y);
+                        else bCtx.lineTo(x, y);
+                    }
+                    bCtx.stroke();
+                    bCtx.restore();
+                });
+
+                bottomDots.forEach(d => {
+                    d.x += d.vx;
+                    d.y += d.vy;
+                    if (d.x < 6 || d.x > bw - 6) d.vx *= -1;
+                    if (d.y < 6 || d.y > bh - 6) d.vy *= -1;
+                });
+
+                bCtx.lineWidth = 0.8;
+                for (let i = 0; i < bottomDots.length; i++) {
+                    for (let j = i + 1; j < bottomDots.length; j++) {
+                        const dist = Math.hypot(bottomDots[i].x - bottomDots[j].x, bottomDots[i].y - bottomDots[j].y);
+                        if (dist < 85) {
+                            bCtx.save();
+                            bCtx.globalAlpha = (1 - dist / 85) * 0.42;
+                            bCtx.strokeStyle = bottomDots[i].color;
+                            bCtx.beginPath();
+                            bCtx.moveTo(bottomDots[i].x, bottomDots[i].y);
+                            bCtx.lineTo(bottomDots[j].x, bottomDots[j].y);
+                            bCtx.stroke();
+                            bCtx.restore();
+                        }
+                    }
+                }
+
+                bottomDots.forEach(d => {
+                    bCtx.save();
+                    bCtx.globalAlpha = 0.88;
+                    bCtx.fillStyle = d.color;
+                    bCtx.beginPath();
+                    bCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    bCtx.fill();
+                    bCtx.restore();
+                });
+            }
+
+            requestAnimationFrame(drawBg);
+        }
+        drawBg();
+    }
+    initBgCanvas();
+
+    function updateClock() {
+        let now = new Date();
+        let el = document.getElementById('liveClockTime');
+        if (el) el.innerText = now.toLocaleTimeString().toLowerCase();
+    }
+    setInterval(updateClock, 1000);
+
+    function loadVaultFromStorage() {
+        let savedActive = localStorage.getItem('king_akr_active_vault_v103');
+        let savedImmortal = localStorage.getItem('king_akr_immortal_deep_archive_v103');
+        let savedTrendLog = localStorage.getItem('king_akr_immortal_trend_log_v105');
+
+        if (savedActive) {
+            try { historyData = JSON.parse(savedActive); } catch(e) { historyData = []; }
+        }
+        if (savedImmortal) {
+            try { permanentImmortalVault = JSON.parse(savedImmortal); } catch(e) { permanentImmortalVault = []; }
+        }
+        if (savedTrendLog) {
+            try { immortalTrendArchive = JSON.parse(savedTrendLog); } catch(e) { immortalTrendArchive = []; }
+        }
+
+        if (permanentImmortalVault.length === 0) {
+            [2, 7, 4, 8, 1, 6, 3, 9, 0, 5].forEach(num => {
+                let initObj = { num: num, category: (num >= 5)?'BIG':'SMALL', colorType: getDigitColorCategory(num), signal: (num >= 5)?'BIG':'SMALL', outcome: 'SAVED', timestamp: 'अमर', luckySmall: null, luckyBig: null };
+                permanentImmortalVault.push(initObj);
+            });
+            saveVaultToStorage();
+        }
+    }
+
+    function saveVaultToStorage() {
+        try {
+            localStorage.setItem('king_akr_active_vault_v103', JSON.stringify(historyData));
+            localStorage.setItem('king_akr_immortal_deep_archive_v103', JSON.stringify(permanentImmortalVault));
+            localStorage.setItem('king_akr_immortal_trend_log_v105', JSON.stringify(immortalTrendArchive));
+        } catch(e) {}
+    }
+
+    loadVaultFromStorage();
+
+    function recalculatePlan() {
+        initialBalance = parseFloat(document.getElementById('totalBalance').value) || 100;
+        let levels = parseInt(document.getElementById('martingaleLevelSelect').value);
+        let mult = parseFloat(document.getElementById('multiplierSelect').value);
+
+        let baseBet = 10;
+        betPlan = []; totalRiskPlan = [];
+        let runningBet = baseBet, cumulativeRisk = 0;
+
+        for (let i = 0; i < levels; i++) {
+            let rBet = Math.round(runningBet);
+            betPlan.push(rBet);
+            cumulativeRisk += rBet;
+            totalRiskPlan.push(cumulativeRisk);
+            runningBet *= mult;
+        }
+        renderMartingaleTable();
+        updateUI();
+    }
+
+    function manualWalletUpdate() {
+        let inputVal = parseFloat(document.getElementById('liveWalletInput').value);
+        if (!isNaN(inputVal)) {
+            currentWallet = inputVal;
+            currentLevel = 1;
+            consecutiveLosses = 0;
+            isAiPaused = false;
+            checkDisciplineRules();
+            updateUI();
+        }
+    }
+
+    function renderMartingaleTable() {
+        let tbody = document.getElementById('martingaleTableBody');
+        if (!tbody) return;
+        let html = '';
+        betPlan.forEach((amt, idx) => {
+            let lvlNum = idx + 1;
+            let isCurr = (lvlNum === currentLevel);
+            let contractVal = Math.max(0, Math.round(amt * 0.98));
+            let standardReturn = contractVal * 2;
+            html += `
+                <tr class="${isCurr ? 'martingale-row-active' : ''}">
+                    <td style="color: ${isCurr ? 'var(--neon-cyan)' : '#fff'};">>> L${lvlNum}</td>
+                    <td>₹${amt}</td>
+                    <td style="color:var(--neon-bright-green);">₹${standardReturn}</td>
+                    <td>${isCurr ? '<span class="status-active-badge">सक्रिय</span>' : '<span style="color:var(--text-muted)">वेटिंग</span>'}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function drawChart() {
+        const canvas = document.getElementById('momentumChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const parentW = canvas.parentElement ? canvas.parentElement.clientWidth : 320;
+        canvas.width = Math.max(120, parentW - 20);
+        canvas.height = 136;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let sourceArr = historyData.length >= 2 ? historyData : permanentImmortalVault;
+        let displayData = sourceArr.slice(0, 15).reverse();
+        if (displayData.length < 2) return;
+
+        let step = (canvas.width - 28) / (displayData.length - 1);
+        let gradLine = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        gradLine.addColorStop(0, '#22d3ee');
+        gradLine.addColorStop(0.5, '#fbbf24');
+        gradLine.addColorStop(1, '#f43f5e');
+
+        ctx.beginPath();
+        ctx.strokeStyle = gradLine;
+        ctx.lineWidth = 3;
+
+        displayData.forEach((item, index) => {
+            let x = 18 + (index * step);
+            let y = 12 + (136 - 28) - (item.num * ((136 - 28) / 9));
+            if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        displayData.forEach((item, index) => {
+            let x = 18 + (index * step);
+            let y = 12 + (136 - 28) - (item.num * ((136 - 28) / 9));
+            ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = (item.num === 0 || item.num === 5) ? '#fbbf24' : ((item.num >= 5) ? '#10b981' : '#f43f5e');
+            ctx.fill();
+        });
+    }
+
+    function detectChartPatternAndTrendChange(recentCats) {
+        let seq = recentCats.slice(0, 8).reverse();
+        let n = seq.length;
+        if (n < 2) {
+            let fallbackSig = n === 1 ? seq[0] : "BIG";
+            return { matched: true, signal: fallbackSig, ruleName: `${fallbackSig}`, lapName: "5/0 Ladder + B/S + R/G Match", confidence: 89, trendChange: `➡️ ${fallbackSig}` };
+        }
+
+        let lastCat = seq[n - 1];
+        let prevCat = seq[n - 2];
+
+        let trendChangedNow = (lastCat !== prevCat);
+        let trendChangeLabel = trendChangedNow
+            ? `⚡ ${prevCat} ➔ ${lastCat}`
+            : `➡️ ${lastCat}`;
+
+        let patRef = detectChartPatternReference(seq);
+
+        return {
+            matched: true,
+            signal: patRef.nextSuggested || lastCat,
+            ruleName: patRef.summary,
+            lapName: patRef.patternName,
+            confidence: patRef.matchedHistoryCount > 0 ? 93 : 90,
+            trendChange: trendChangeLabel
+        };
+    }
+
+    function analyzeSmartBrain() {
+        let vaultBadge = document.getElementById('vaultCountBadge');
+        if (vaultBadge) vaultBadge.innerText = `रिकॉर्ड: ${historyData.length} | अमर: ${permanentImmortalVault.length}`;
+
+        let effectiveHistory = historyData.length > 0 ? historyData : permanentImmortalVault;
+        let recentNums = effectiveHistory.map(h => h.num).slice(0, 25);
+        let recentCats = recentNums.map(n => n >= 5 ? 'BIG' : 'SMALL');
+        let last1 = recentNums.length > 0 ? recentNums[0] : -1;
+
+        let ladderInfo = analyzeSmartLadderEngine(recentNums);
+        let primaryFlow = ladderInfo.primaryFlow;
+
+        let round34 = analyzeLast3To4Rounds(recentNums);
+        renderLast4RoundsStrip(round34);
+
+        let transitionTextElem = document.getElementById('lastTransitionText');
+        if (transitionTextElem && last1 !== -1) {
+            transitionTextElem.innerText = vaultManager.getDeepHistoricalTransition(last1);
+        }
+
+        let fiveZeroShift = detectFiveZeroTrendShift(recentNums);
+        let pivotInfo = vaultManager.analyzePostPivotBehavior(recentNums, recentCats);
+        let pivotBanner = document.getElementById('pivotAlertBanner');
+        let pivotAlertTextElem = document.getElementById('pivotAlertText');
+
+        if (fiveZeroShift.shifted) {
+            if (pivotBanner) pivotBanner.style.display = 'flex';
+            if (pivotAlertTextElem) pivotAlertTextElem.innerText = `🔄 ${fiveZeroShift.note}`;
+        } else if (round34.hasZeroOrFive || pivotInfo.activePivot || primaryFlow.hasActiveLadder) {
+            if (pivotBanner) pivotBanner.style.display = 'flex';
+            if (pivotAlertTextElem) pivotAlertTextElem.innerText = `${primaryFlow.ladderLabel}`;
+        } else {
+            if (pivotBanner) pivotBanner.style.display = 'none';
+        }
+
+        let patternResult = detectChartPatternAndTrendChange(recentCats);
+        let pairEval = evaluatePairConfirmation(recentNums);
+
+        let calculatedSignal = primaryFlow.signal || patternResult.signal || round34.signal || "BIG";
+        let confidence = primaryFlow.hasActiveLadder ? 93 : (patternResult.confidence || 90);
+        let statusLabel = `${primaryFlow.ladderLabel} ➔ ${calculatedSignal}`;
+        let resolvedLapName = primaryFlow.ladderLabel || patternResult.lapName || "5/0 Ladder + B/S + R/G Match";
+
+        if (fiveZeroShift.shifted && fiveZeroShift.signal) {
+            calculatedSignal = fiveZeroShift.signal;
+            confidence = 95;
+            statusLabel = `🔄 ${fiveZeroShift.note}`;
+        } else if (primaryFlow.hasActiveLadder && primaryFlow.matchedPastLadderCount > 0) {
+            calculatedSignal = primaryFlow.signal;
+            confidence = 95;
+            statusLabel = `${primaryFlow.ladderLabel} ➔ ${calculatedSignal}`;
+        } else if (pairEval.confirmed && pairEval.signal) {
+            calculatedSignal = pairEval.signal;
+            confidence = pairEval.mode === "SINGLE_PAIR" ? 91 : 94;
+            statusLabel = `✅ [${pairEval.pairCode}] + ${patternResult.ruleName} ➔ ${calculatedSignal}`;
+        } else if (pivotInfo.activePivot && pivotInfo.confirmedSignal) {
+            calculatedSignal = pivotInfo.confirmedSignal;
+            confidence = pivotInfo.confidence || 90;
+            statusLabel = `${pivotInfo.statusText} • ${patternResult.ruleName}`;
+        }
+
+        let selfLearnCheck = applyAutoSelfLearningDecision(calculatedSignal, recentNums);
+        if (selfLearnCheck.learnedAdaptation) {
+            calculatedSignal = selfLearnCheck.signal;
+            statusLabel = `🧠 ${selfLearnCheck.reason}`;
+            confidence = Math.max(confidence, 92);
+        }
+
+        if (consecutiveLosses >= 2 && recentCats.length >= 2) {
+            let lastCatReal = recentCats[0];
+            let prevCatReal = recentCats[1];
+            if (lastCatReal === "SMALL" && prevCatReal === "SMALL" && calculatedSignal === "BIG") {
+                calculatedSignal = "SMALL";
+                statusLabel = `🛡️ अटकाव-रोधी सेल्फ़-लर्निंग (लाइव SMALL फ्लो सिंक)`;
+                confidence = 91;
+            } else if (lastCatReal === "BIG" && prevCatReal === "BIG" && calculatedSignal === "SMALL") {
+                calculatedSignal = "BIG";
+                statusLabel = `🛡️ अटकाव-रोधी सेल्फ़-लर्निंग (लाइव BIG फ्लो सिंक)`;
+                confidence = 91;
+            }
+        }
+
+        let immortalTrendMatch = vaultManager.getBestImmortalTrendMatch(recentCats, calculatedSignal);
+        if (immortalTrendMatch.isHighChance || primaryFlow.matchedPastLadderCount > 0) {
+            confidence = Math.min(98, Math.max(confidence, 94));
+        }
+
+        let bigCount = recentCats.filter(c => c === 'BIG').length;
+        let buyerP = recentCats.length > 0 ? Math.round((bigCount / recentCats.length) * 100) : 50;
+        let sellerP = 100 - buyerP;
+
+        let bestSmall = null;
+        let bestBig = null;
+        for (let i = 0; i < recentNums.length; i++) {
+            if (bestSmall === null && recentNums[i] <= 4) bestSmall = recentNums[i];
+            if (bestBig === null && recentNums[i] >= 5) bestBig = recentNums[i];
+            if (bestSmall !== null && bestBig !== null) break;
+        }
+        if (pairEval.confirmed && pairEval.signal === "SMALL") bestSmall = pairEval.targetDigit;
+        if (pairEval.confirmed && pairEval.signal === "BIG") bestBig = pairEval.targetDigit;
+        if (bestSmall === null) bestSmall = 2;
+        if (bestBig === null) bestBig = 7;
+
+        let trendStatusElem = document.getElementById('patternMatchAccuracyText');
+        let patternLabelElem = document.getElementById('patternDetectedLabel');
+        if (patternLabelElem) {
+            patternLabelElem.innerText = `स्टेटस: ${statusLabel}`;
+        }
+
+        if (trendStatusElem) {
+            trendStatusElem.innerText = `${confidence}%`;
+            trendStatusElem.style.color = "var(--neon-bright-green)";
+        }
+
+        return {
+            signal: calculatedSignal,
+            prevTrendMain: immortalTrendMatch.mainText,
+            prevTrendSub: immortalTrendMatch.subText,
+            prevChanceLabel: immortalTrendMatch.chanceBadge,
+            prevHighChance: immortalTrendMatch.isHighChance,
+            lapName: resolvedLapName,
+            smallNum: bestSmall,
+            bigNum: bestBig,
+            buyerPct: buyerP,
+            sellerPct: sellerP,
+            confidence: confidence,
+            pairEval: pairEval,
+            fiveZeroShift: fiveZeroShift,
+            round34: round34,
+            trendChange: patternResult.trendChange,
+            primaryFlow: primaryFlow
+        };
+    }
+
+    function checkDisciplineRules() {
+        const lockBanner = document.getElementById('withdrawalLockBanner');
+
+        if (currentWallet >= initialBalance * 2) {
+            isGameLockedForWithdrawal = true;
+            if (lockBanner) lockBanner.style.display = 'block';
+            speakFast(`₹${currentWallet} बन गए। पहले विड्रॉल करें।`);
+            return true;
+        }
+
+        if (currentWallet <= initialBalance * 0.5) {
+            isAiPaused = true;
+            currentLevel = 1;
+            speakFast(`स्टॉपलॉस हिट। संभलकर खेलें।`);
+            return false;
+        }
+
+        return false;
+    }
+
+    function confirmWithdrawalReset() {
+        isGameLockedForWithdrawal = false;
+        const lockBanner = document.getElementById('withdrawalLockBanner');
+        if (lockBanner) lockBanner.style.display = 'none';
+
+        initialBalance = 100;
+        currentWallet = 100;
+        currentLevel = 1;
+        consecutiveLosses = 0;
+        isAiPaused = false;
+
+        document.getElementById('totalBalance').value = 100;
+        document.getElementById('liveWalletInput').value = 100;
+        recalculatePlan();
+
+        speakFast("नया सेशन शुरू।");
+        updateUI();
+    }
+
+    function onNumberClick(num, btnEl) {
+        if (isGameLockedForWithdrawal) {
+            speakFast("पहले विड्रॉल करें।");
+            return;
+        }
+
+        if (btnEl) {
+            btnEl.classList.remove('pressed-flash');
+            void btnEl.offsetWidth;
+            btnEl.classList.add('pressed-flash');
+            setTimeout(() => btnEl.classList.remove('pressed-flash'), 400);
+        }
+
+        triggerAudioBeep(520 + (num * 40), 'sine', 0.12);
+        triggerMatrixSpinners();
+        startCustomTimer();
+
+        let prevRecentNumsForLearning = (historyData.length > 0 ? historyData : permanentImmortalVault)
+            .map(h => h.num)
+            .slice(0, 20);
+
+        let category = (num >= 5) ? 'BIG' : 'SMALL';
+        let colorCategory = getDigitColorCategory(num);
+        let activeSig = (currentSignal === "BIG" || currentSignal === "SMALL") ? currentSignal : category;
+        let outcome = 'LOSS';
+        let isMatch = false;
+
+        let toldNumbers = [
+            predictedNextLadderDigit,
+            predictedNextMemoryDigit,
+            luckySmallNum,
+            luckyBigNum
+        ].filter(n => n !== null && n !== undefined);
+
+        let hitToldNumber = toldNumbers.includes(num);
+        let hitZeroFiveJackpot = (num === 0 || num === 5) && (
+            (currentBuildingLadder && currentBuildingLadder.pivot === num) ||
+            predictedNextLadderDigit === num ||
+            predictedNextMemoryDigit === num
+        );
+        let isJackpotWin = hitToldNumber || hitZeroFiveJackpot;
+
+        const mainCard = document.getElementById('mainEngineCard');
+        const matchBoxUI = document.getElementById('patternMatchBoxUI');
+
+        if (isJackpotWin || activeSig === category) {
+            outcome = isJackpotWin ? 'JACKPOT WIN' : 'WIN';
+            isMatch = true;
+            handleWin(true);
+            vaultManager.recordSafeRound(num, activeSig, outcome);
+
+            if (mainCard) {
+                mainCard.classList.remove('cyber-loss-glow');
+                mainCard.classList.remove('cyber-win-glow');
+                void mainCard.offsetWidth;
+                mainCard.classList.add('cyber-win-glow');
+                setTimeout(() => mainCard.classList.remove('cyber-win-glow'), 1200);
+            }
+            if (matchBoxUI) {
+                matchBoxUI.style.background = isJackpotWin ? 'rgba(251, 191, 36, 0.22)' : 'rgba(16, 185, 129, 0.22)';
+                matchBoxUI.style.borderColor = isJackpotWin ? 'var(--neon-yellow)' : 'var(--neon-bright-green)';
+            }
+        } else {
+            outcome = 'LOSS';
+            isMatch = false;
+
+            recordSelfLearningMistake(activeSig, num, prevRecentNumsForLearning);
+
+            handleLoss();
+            vaultManager.recordSafeRound(num, activeSig, 'LOSS');
+
+            if (mainCard) {
+                mainCard.classList.remove('cyber-win-glow');
+                mainCard.classList.remove('cyber-loss-glow');
+                void mainCard.offsetWidth;
+                mainCard.classList.add('cyber-loss-glow');
+                setTimeout(() => mainCard.classList.remove('cyber-loss-glow'), 1200);
+            }
+            if (matchBoxUI) {
+                matchBoxUI.style.background = 'rgba(244, 63, 94, 0.20)';
+                matchBoxUI.style.borderColor = 'var(--neon-red)';
+            }
+        }
+
+        processSeparateLadderTracking(num, outcome);
+
+        let isLockedNow = checkDisciplineRules();
+
+        let newRecord = {
+            num: num,
+            category: category,
+            colorType: colorCategory,
+            signal: activeSig,
+            lap: currentLapName,
+            outcome: outcome,
+            timestamp: new Date().toLocaleTimeString(),
+            luckySmall: luckySmallNum,
+            luckyBig: luckyBigNum,
+            matched: isMatch
+        };
+
+        historyData.unshift(newRecord);
+        permanentImmortalVault.unshift(newRecord);
+        immortalTrendArchive.unshift({
+            num: num,
+            category: category,
+            colorType: colorCategory,
+            signal: activeSig,
+            lap: currentLapName,
+            outcome: outcome,
+            timestamp: newRecord.timestamp
+        });
+        saveVaultToStorage();
+
+        let analysis = analyzeSmartBrain();
+        currentSignal = analysis.signal;
+        previousTrendText = analysis.prevTrendMain;
+        previousTrendSub = analysis.prevTrendSub;
+        previousChanceLabel = analysis.prevChanceLabel;
+        previousIsHighChance = analysis.prevHighChance;
+        currentLapName = analysis.lapName;
+        luckySmallNum = analysis.smallNum;
+        luckyBigNum = analysis.bigNum;
+
+        let matchColor = isJackpotWin ? "var(--neon-yellow)" : (isMatch ? "var(--neon-bright-green)" : "#fb7185");
+        document.getElementById('patternMatchStatusSymbol').innerText = isJackpotWin ? "🎰 JACKPOT" : (isMatch ? "✓ WIN" : "✕ LOSS");
+        document.getElementById('patternMatchStatusSymbol').style.color = matchColor;
+
+        document.getElementById('buyerBar').style.width = `${analysis.buyerPct}%`;
+        document.getElementById('sellerBar').style.width = `${analysis.sellerPct}%`;
+        document.getElementById('smallTrendText').innerText = `SMALL: ${analysis.sellerPct}%`;
+        document.getElementById('bigTrendText').innerText = `BIG: ${analysis.buyerPct}%`;
+
+        updatePsychologyMentor();
+        updateUI();
+        drawChart();
+
+        if (!isLockedNow) {
+            speakFast(`अंक ${num}, अगला ${currentSignal}।`);
+        }
+    }
+
+    function handleWin(fromNumber = false) {
+        let betAmt = betPlan[currentLevel - 1] || 10;
+        let netProfit = Math.round(betAmt * 0.98);
+        currentWallet += netProfit;
+        currentLevel = 1;
+        consecutiveLosses = 0;
+        isAiPaused = false;
+
+        const mainCard = document.getElementById('mainEngineCard');
+        if (mainCard) {
+            mainCard.classList.remove('cyber-loss-glow');
+            mainCard.classList.remove('cyber-win-glow');
+            void mainCard.offsetWidth;
+            mainCard.classList.add('cyber-win-glow');
+            setTimeout(() => mainCard.classList.remove('cyber-win-glow'), 1200);
+        }
+
+        triggerWinEpicAnimation();
+        updatePsychologyMentor();
+    }
+
+    function handleLoss() {
+        triggerAudioBeep(220, 'sawtooth', 0.3);
+        let betAmt = betPlan[currentLevel - 1] || 10;
+        currentWallet -= betAmt;
+        currentLevel++;
+        consecutiveLosses++;
+        if (currentLevel > betPlan.length) currentLevel = 1;
+
+        updatePsychologyMentor();
+    }
+
+    function undoLastEntry() {
+        if (historyData.length === 0) return;
+        triggerAudioBeep(400, 'sine', 0.1);
+        historyData.shift();
+        if (permanentImmortalVault.length > 0) permanentImmortalVault.shift();
+        if (immortalTrendArchive.length > 0) immortalTrendArchive.shift();
+        saveVaultToStorage();
+        consecutiveLosses = Math.max(0, consecutiveLosses - 1);
+        let analysis = analyzeSmartBrain();
+        currentSignal = analysis.signal;
+        previousTrendText = analysis.prevTrendMain;
+        previousTrendSub = analysis.prevTrendSub;
+        previousChanceLabel = analysis.prevChanceLabel;
+        previousIsHighChance = analysis.prevHighChance;
+        currentLapName = analysis.lapName;
+        updateUI();
+        drawChart();
+    }
+
+    function clearHistory() {
+        triggerAudioBeep(300, 'sawtooth', 0.2);
+        if(confirm("स्क्रीन साफ़ करें? (अमर मेमोरी, 0/5 सीढ़ी व सेल्फ़-लर्निंग सुरक्षित रहेगी)")) {
+            historyData = [];
+            localStorage.setItem('king_akr_active_vault_v103', JSON.stringify(historyData));
+            saveVaultToStorage();
+            updateUI();
+            drawChart();
+        }
+    }
+
+    function manualResult(type) {
+        if (isGameLockedForWithdrawal) {
+            speakFast("पहले विड्रॉल करें।");
+            return;
+        }
+        if (type === 'WIN') handleWin(false); else handleLoss();
+        checkDisciplineRules();
+        updateUI(); drawChart();
+    }
+
+    function updateUI() {
+        let sigBox = document.getElementById('signalDisplay');
+        let nextNote = document.getElementById('nextSignalNote');
+        let prevDisp = document.getElementById('prevTrendDisplay');
+        let prevSub = document.getElementById('prevTrendSubText');
+        let prevBadge = document.getElementById('prevHighChanceBadge');
+        let prevPane = document.getElementById('prevTrendPane');
+        let subText = document.getElementById('subBetText');
+        let lapBadge = document.getElementById('activeLapNameBadge');
+        let analysis = analyzeSmartBrain();
+
+        currentSignal = analysis.signal || "BIG";
+        currentLapName = analysis.lapName;
+        previousTrendText = analysis.prevTrendMain;
+        previousTrendSub = analysis.prevTrendSub;
+        previousChanceLabel = analysis.prevChanceLabel;
+        previousIsHighChance = analysis.prevHighChance;
+
+        updateHotNumbersZoneUI(analysis);
+
+        if (prevDisp) {
+            prevDisp.innerText = previousTrendText;
+            prevDisp.classList.toggle('is-high', Boolean(previousIsHighChance));
+        }
+        if (prevSub) prevSub.innerText = previousTrendSub;
+        if (prevBadge) {
+            prevBadge.innerText = previousChanceLabel;
+            prevBadge.classList.toggle('high', Boolean(previousIsHighChance));
+        }
+        if (prevPane) {
+            prevPane.classList.toggle('high-chance-glow', Boolean(previousIsHighChance));
+        }
+
+        sigBox.innerText = isGameLockedForWithdrawal ? "WITHDRAW" : currentSignal;
+        if (lapBadge) lapBadge.innerText = `सीढ़ी & फ्लो: ${currentLapName}`;
+
+        if (isGameLockedForWithdrawal) {
+            if (nextNote) nextNote.innerText = "लॉक";
+            subText.innerText = "🔒 विड्रॉल करें";
+            document.getElementById('liveSessionBadge').innerText = "लॉक";
+            document.getElementById('accuracyBadge').innerText = `100%`;
+        } else {
+            let activeBetAmt = betPlan[currentLevel - 1] || 10;
+            let contractBase = Math.round(activeBetAmt * 0.98);
+            if (nextNote) nextNote.innerText = `दांव ₹${activeBetAmt} | रिटर्न ₹${contractBase*2}`;
+            subText.innerText = `🔥 ${previousTrendText} ➔ अगला: ${currentSignal}`;
+            document.getElementById('liveSessionBadge').innerText = previousIsHighChance ? "हाई चांस" : "मेमोरी सुरक्षित";
+            document.getElementById('accuracyBadge').innerText = `${analysis.confidence}%`;
+        }
+
+        document.getElementById('liveWalletInput').value = currentWallet;
+        let pnl = currentWallet - initialBalance;
+        let pnlBadge = document.getElementById('livePnLBadge');
+        pnlBadge.innerText = `PnL: ${pnl >= 0 ? '+' : ''}₹${pnl}`;
+        pnlBadge.style.color = pnl >= 0 ? 'var(--neon-bright-green)' : '#fb7185';
+
+        document.getElementById('lastResultBadge').innerText = `लास्ट: #${historyData.length > 0 ? historyData[0].num : (permanentImmortalVault.length > 0 ? permanentImmortalVault[0].num : '?')}`;
+
+        renderMartingaleTable();
+        renderLadderVaultsUI();
+
+        let logHtml = '';
+        historyData.forEach((item, i) => {
+            let badgeClass = 'badge-saved';
+            let statusText = item.outcome;
+            let rowStateClass = '';
+            let numColor = item.category === 'BIG' ? 'var(--neon-bright-green)' : '#fb7185';
+            let sigColor = item.signal === 'BIG' ? '#6ee7b7' : '#fda4af';
+            let colShort = getColorTagShort(item.num);
+
+            if (item.outcome === 'JACKPOT WIN') {
+                badgeClass = 'badge-jackpot';
+                statusText = '🎰 JACKPOT';
+                rowStateClass = 'history-row-jackpot';
+                numColor = 'var(--neon-yellow)';
+            } else if (item.outcome === 'WIN') {
+                badgeClass = 'badge-win';
+                statusText = '✓ WIN';
+                rowStateClass = 'history-row-win';
+            } else if (item.outcome === 'LOSS') {
+                badgeClass = 'badge-loss';
+                statusText = '✕ LOSS';
+                rowStateClass = 'history-row-loss';
+            } else {
+                badgeClass = 'badge-saved';
+                statusText = '● SAVED';
+            }
+
+            logHtml += `
+                <div class="history-terminal-row ${rowStateClass}">
+                    <div style="color:var(--neon-cyan); font-weight:800; font-size:11.5px; display:flex; flex-direction:column; gap:3px;">
+                        <div style="color: var(--neon-yellow);">#${historyData.length - i}</div>
+                        <div style="font-size:9px; color:#94a3b8; font-weight:700;">${item.timestamp}</div>
+                        <div style="font-size:8.5px; color:#67e8f9; font-weight:800;">लाइव लॉग</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:3px;">
+                        <div style="font-size:11.5px; color:#fff; font-weight:800;">अंक: <b style="color:${numColor}; font-size:13px;">${item.num}</b> <span style="color:#cbd5e1; font-size:10px;">(${item.category}/${colShort})</span></div>
+                        <div style="font-size:10px; color:#cbd5e1; font-weight:800;">सिग्नल: <b style="color:${sigColor};">${item.signal}</b></div>
+                    </div>
+                    <div style="text-align:right; font-weight:900; font-size:11px; display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                        <span class="${badgeClass}">${statusText}</span>
+                        <span style="font-size:8.5px; color:#94a3b8; font-weight:700;">अमर सुरक्षित</span>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('historyLogList').innerHTML = logHtml;
+    }
+
+    /* ==========================================================================
+       SMART ZIG-ZAG + FLOW RESPECT GUARD + 0/5 LADDER & SELF-LEARNING ENGINE
+       ========================================================================== */
+    function evaluateDynamicRegimeAndFlip(recentNumsNewestFirst) {
+        let arr = Array.isArray(recentNumsNewestFirst) ? recentNumsNewestFirst : [];
+        if (arr.length === 0) {
+            return {
+                regime: "SMART-ZIGZAG",
+                signal: "BIG",
+                flipActive: false,
+                flowRespected: true,
+                label: "स्मार्ट ज़िग-ज़ैग तैयार"
+            };
+        }
+
+        let chrono = [...arr].reverse();
+        let cats = chrono.map(n => n >= 5 ? "BIG" : "SMALL");
+        let lastCat = cats[cats.length - 1];
+        let prevCat = cats.length >= 2 ? cats[cats.length - 2] : lastCat;
+        let lastNum = chrono[chrono.length - 1];
+
+        let is05Flip = (lastNum === 0 || lastNum === 5) && cats.length >= 2 && prevCat !== lastCat;
+        let oneRoundFlipSignal = is05Flip ? lastCat : null;
+
+        let tailStreak = 1;
+        for (let i = cats.length - 2; i >= 0; i--) {
+            if (cats[i] === lastCat) tailStreak++;
+            else break;
+        }
+
+        let zigZagLen = 1;
+        for (let i = cats.length - 1; i >= 1; i--) {
+            if (cats[i] !== cats[i - 1]) zigZagLen++;
+            else break;
+        }
+
+        let altStartIdx = cats.length - zigZagLen;
+        let priorStreakBeforeAlt = 0;
+        if (altStartIdx > 0) {
+            let anchor = cats[altStartIdx - 1];
+            for (let k = altStartIdx - 1; k >= 0; k--) {
+                if (cats[k] === anchor) priorStreakBeforeAlt++;
+                else break;
+            }
+        }
+
+        if (tailStreak >= 3) {
+            return {
+                regime: "3-ROUND-STREAK",
+                signal: lastCat,
+                flipActive: false,
+                flowRespected: true,
+                label: `3-राउंड स्ट्रीक लॉक (${lastCat} ${tailStreak}x) • फ्लो सुरक्षित`
+            };
+        }
+
+        if (is05Flip && oneRoundFlipSignal) {
+            return {
+                regime: "1-ROUND-FLIP",
+                signal: oneRoundFlipSignal,
+                flipActive: true,
+                flowRespected: true,
+                label: `1-राउंड फ़्लिप (${lastNum} सीढ़ी ➔ ${oneRoundFlipSignal})`
+            };
+        }
+
+        if (zigZagLen >= 3 && priorStreakBeforeAlt < 3) {
+            let opp = lastCat === "BIG" ? "SMALL" : "BIG";
+            return {
+                regime: "SMART-ZIGZAG",
+                signal: opp,
+                flipActive: true,
+                flowRespected: true,
+                label: `स्मार्ट ज़िगज़ैग (${zigZagLen} स्टेप) ➔ ${opp}`
+            };
+        }
+
+        if (tailStreak === 2) {
+            return {
+                regime: "3-ROUND-CLUSTER",
+                signal: lastCat,
+                flipActive: false,
+                flowRespected: true,
+                label: `क्लस्टर फ़्लो (${lastCat} 2x)`
+            };
+        }
+
+        let twoRoundSig = cats.length >= 2 && prevCat !== lastCat ? lastCat : lastCat;
+        return {
+            regime: "2-ROUND-DYNAMIC",
+            signal: twoRoundSig,
+            flipActive: prevCat !== lastCat,
+            flowRespected: true,
+            label: `2-राउंड डायनामिक ➔ ${twoRoundSig}`
+        };
+    }
+
+    function computeSequenceFlowMetrics(nums) {
+        if (!Array.isArray(nums) || nums.length === 0) {
+            return {
+                steps: [],
+                bigSmallSeq: [],
+                colorSeq: [],
+                avgGap: 0,
+                momentumLabel: "5/0 LADDER READY",
+                flowDirection: "BIG",
+                ladderBigSmallFlow: "5/0 FLOW READY",
+                regimeInfo: evaluateDynamicRegimeAndFlip([])
+            };
+        }
+        let chrono = [...nums].reverse();
+        let steps = [];
+        let bigSmallSeq = chrono.map(n => n >= 5 ? "BIG" : "SMALL");
+        let colorSeq = chrono.map(n => getDigitColorCategory(n));
+
+        for (let i = 1; i < chrono.length; i++) {
+            let prev = chrono[i - 1];
+            let cur = chrono[i];
+            let gap = cur - prev;
+            let absGap = Math.abs(gap);
+            let dir = (cur >= 5 ? "B" : "S") + (gap >= 0 ? "+" + gap : "" + gap);
+            steps.push({ from: prev, to: cur, gap: gap, absGap: absGap, dir: dir });
+        }
+
+        let totalAbs = steps.reduce((acc, s) => acc + s.absGap, 0);
+        let avgGap = steps.length > 0 ? +(totalAbs / steps.length).toFixed(1) : 0;
+
+        let patRef = detectChartPatternReference(bigSmallSeq);
+        let ladderPrimary = analyzeZeroFiveLadderPrimaryFlow(nums);
+        let regimeInfo = evaluateDynamicRegimeAndFlip(nums);
+
+        let momentumLabel = `${regimeInfo.label} • ${patRef.summary}`;
+        let flowDirection = regimeInfo.signal || ladderPrimary.signal || patRef.nextSuggested || bigSmallSeq[bigSmallSeq.length - 1];
+        let ladderBigSmallFlow = `${ladderPrimary.ladderLabel} | ${regimeInfo.label}`;
+
+        return {
+            steps,
+            bigSmallSeq,
+            colorSeq,
+            avgGap,
+            momentumLabel,
+            flowDirection,
+            ladderBigSmallFlow,
+            regimeInfo
+        };
+    }
+
+    const __origAnalyzeSmartBrain = analyzeSmartBrain;
+    analyzeSmartBrain = function() {
+        let baseRes = __origAnalyzeSmartBrain();
+        let srcHist = historyData.length > 0 ? historyData : permanentImmortalVault;
+        let recentNums = srcHist.map(h => h.num).slice(0, 20);
+        let flowMetrics = computeSequenceFlowMetrics(recentNums);
+
+        let hasPriorityOverride = Boolean(
+            (baseRes.fiveZeroShift && baseRes.fiveZeroShift.shifted) ||
+            (baseRes.pairEval && baseRes.pairEval.confirmed)
+        );
+
+        let finalSignal = baseRes.signal;
+        if (!hasPriorityOverride && flowMetrics.flowDirection && recentNums.length >= 1) {
+            finalSignal = applyAutoSelfLearningDecision(flowMetrics.flowDirection, recentNums).signal;
+        }
+
+        let catsChrono = [...recentNums].reverse().map(n => n >= 5 ? "BIG" : "SMALL");
+        if (catsChrono.length >= 3) {
+            let lastC = catsChrono[catsChrono.length - 1];
+            let streakLen = 1;
+            for (let i = catsChrono.length - 2; i >= 0; i--) {
+                if (catsChrono[i] === lastC) streakLen++;
+                else break;
+            }
+            if (streakLen >= 3 && finalSignal !== lastC) {
+                let learnedOpp = applyAutoSelfLearningDecision(lastC, recentNums);
+                if (!learnedOpp.learnedAdaptation) {
+                    finalSignal = lastC;
+                }
+            }
+        }
+
+        let patLabelEl = document.getElementById('patternDetectedLabel');
+        if (patLabelEl) {
+            let lastN = recentNums.length > 0 ? recentNums[0] : 0;
+            let colTag = getDigitColorCategory(lastN);
+            patLabelEl.innerText = `स्टेटस: ${finalSignal} • ${colTag} • ${flowMetrics.ladderBigSmallFlow}`;
+        }
+
+        let bStatus = document.getElementById('bottomLiveTerminalStatus');
+        if (bStatus) {
+            bStatus.innerText = `v112.1 JACKPOT • अगला सिग्नल: ${finalSignal}`;
+        }
+
+        return Object.assign({}, baseRes, {
+            signal: finalSignal,
+            flowMetrics: flowMetrics
+        });
+    };
+
+    /* ==========================================================================
+       AUTO-APPROVE LIVE DATA INGESTION BRIDGE (ANY DIGIT 0-9, ANY COUNT)
+       ========================================================================== */
+    function extractApprovedDigitFromPayload(payload) {
+        if (payload === null || payload === undefined) return null;
+
+        if (typeof payload === 'number') {
+            if (Number.isInteger(payload) && payload >= 0 && payload <= 9) return payload;
+            return null;
+        }
+
+        if (typeof payload === 'string') {
+            let trimmed = payload.trim();
+            if (!trimmed) return null;
+            if (/^[0-9]$/.test(trimmed)) return Number(trimmed);
+            try {
+                let parsed = JSON.parse(trimmed);
+                return extractApprovedDigitFromPayload(parsed);
+            } catch (e) {}
+            let match = trimmed.match(/(?:num|number|digit|result|val|value|big|small)\s*[:=\s#]*([0-9])/i) || trimmed.match(/\b([0-9])\b/);
+            if (match && match[1] !== undefined) {
+                let d = Number(match[1]);
+                if (d >= 0 && d <= 9) return d;
+            }
+            return null;
+        }
+
+        if (typeof payload === 'object') {
+            const keys = ['num', 'number', 'digit', 'result', 'val', 'value', 'data', 'payload', 'text', 'body', 'message'];
+            for (let k of keys) {
+                if (Object.prototype.hasOwnProperty.call(payload, k)) {
+                    let found = extractApprovedDigitFromPayload(payload[k]);
+                    if (found !== null) return found;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    function approveAndApplyLiveData(rawPayload) {
+        let approvedDigit = extractApprovedDigitFromPayload(rawPayload);
+        if (approvedDigit === null) return false;
+
+        let statusEl = document.getElementById('liveAutoReceiverStatus');
+        if (statusEl) {
+            statusEl.innerText = `✅ अप्रूव व अपडेट: अंक #${approvedDigit} (${new Date().toLocaleTimeString()})`;
+        }
+
+        onNumberClick(approvedDigit, null);
+        return true;
+    }
+
+    window.feedLiveResult = approveAndApplyLiveData;
+    window.approveLiveResult = approveAndApplyLiveData;
+
+    window.addEventListener('message', function(event) {
+        if (event && event.data !== undefined) {
+            approveAndApplyLiveData(event.data);
+        }
+    });
+
+    window.addEventListener('storage', function(event) {
+        if (event && event.key === 'king_akr_incoming_live_data' && event.newValue) {
+            approveAndApplyLiveData(event.newValue);
+        }
+    });
+
+    try {
+        if ('BroadcastChannel' in window) {
+            const liveChannel = new BroadcastChannel('king_akr_live_channel');
+            liveChannel.onmessage = function(ev) {
+                if (ev && ev.data !== undefined) {
+                    approveAndApplyLiveData(ev.data);
+                }
+            };
+        }
+    } catch (e) {}
+
+    function checkUrlLiveQueryParams() {
+        try {
+            let params = new URLSearchParams(window.location.search || '');
+            let rawParam = params.get('num') || params.get('number') || params.get('digit') || params.get('result');
+            if (rawParam !== null) {
+                approveAndApplyLiveData(rawParam);
+            }
+        } catch (e) {}
+    }
+
+    window.onload = function() {
+        recalculatePlan();
+        let initA = analyzeSmartBrain();
+        currentSignal = initA.signal;
+        previousTrendText = initA.prevTrendMain;
+        previousTrendSub = initA.prevTrendSub;
+        previousChanceLabel = initA.prevChanceLabel;
+        previousIsHighChance = initA.prevHighChance;
+        currentLapName = initA.lapName;
+        luckySmallNum = initA.smallNum;
+        luckyBigNum = initA.bigNum;
+        updatePsychologyMentor();
+        updateUI();
+        drawChart();
+        checkUrlLiveQueryParams();
+    };
+
+    window.addEventListener('resize', drawChart);
+</script>
+</body>
+</html>
+     let colorSeq = chrono.map(n => getDigitColorCategory(n));
+
+        for (let i = 1; i < chrono.length; i++) {
+            let prev = chrono[i - 1];
+            let cur = chrono[i];
+            let gap = cur - prev;
+            let absGap = Math.abs(gap);
+            let dir = (cur >= 5 ? "B" : "S") + (gap >= 0 ? "+" + gap : "" + gap);
+            steps.push({ from: prev, to: cur, gap: gap, absGap: absGap, dir: dir });
+        }
+
+        let totalAbs = steps.reduce((acc, s) => acc + s.absGap, 0);
+        let avgGap = steps.length > 0 ? +(totalAbs / steps.length).toFixed(1) : 0;
+
+        let patRef = detectChartPatternReference(bigSmallSeq);
+        let ladderPrimary = analyzeZeroFiveLadderPrimaryFlow(nums);
+        let regimeInfo = evaluateDynamicRegimeAndFlip(nums);
+
+        let momentumLabel = `${regimeInfo.label} • ${patRef.summary}`;
+        let flowDirection = regimeInfo.signal || ladderPrimary.signal || patRef.nextSuggested || bigSmallSeq[bigSmallSeq.length - 1];
+        let ladderBigSmallFlow = `${ladderPrimary.ladderLabel} | ${regimeInfo.label}`;
+
+        return {
+            steps,
+            bigSmallSeq,
+            colorSeq,
+            avgGap,
+            momentumLabel,
+            flowDirection,
+            ladderBigSmallFlow,
+            regimeInfo
+        };
+    }
+
+    const __origAnalyzeSmartBrain = analyzeSmartBrain;
+    analyzeSmartBrain = function() {
+        let baseRes = __origAnalyzeSmartBrain();
+        let srcHist = historyData.length > 0 ? historyData : permanentImmortalVault;
+        let recentNums = srcHist.map(h => h.num).slice(0, 20);
+        let flowMetrics = computeSequenceFlowMetrics(recentNums);
+
+        let hasPriorityOverride = Boolean(
+            (baseRes.fiveZeroShift && baseRes.fiveZeroShift.shifted) ||
+            (baseRes.pairEval && baseRes.pairEval.confirmed)
+        );
+
+        let finalSignal = baseRes.signal;
+        if (!hasPriorityOverride && flowMetrics.flowDirection && recentNums.length >= 1) {
+            finalSignal = applyAutoSelfLearningDecision(flowMetrics.flowDirection, recentNums).signal;
+        }
+
+        let catsChrono = [...recentNums].reverse().map(n => n >= 5 ? "BIG" : "SMALL");
+        if (catsChrono.length >= 3) {
+            let lastC = catsChrono[catsChrono.length - 1];
+            let streakLen = 1;
+            for (let i = catsChrono.length - 2; i >= 0; i--) {
+                if (catsChrono[i] === lastC) streakLen++;
+                else break;
+            }
+            if (streakLen >= 3 && finalSignal !== lastC) {
+                let learnedOpp = applyAutoSelfLearningDecision(lastC, recentNums);
+                if (!learnedOpp.learnedAdaptation) {
+                    finalSignal = lastC;
+                }
+            }
+        }
+
+        let patLabelEl = document.getElementById('patternDetectedLabel');
+        if (patLabelEl) {
+            let lastN = recentNums.length > 0 ? recentNums[0] : 0;
+            let colTag = getDigitColorCategory(lastN);
+            patLabelEl.innerText = `स्टेटस: ${finalSignal} • ${colTag} • ${flowMetrics.ladderBigSmallFlow}`;
+        }
+
+        let bStatus = document.getElementById('bottomLiveTerminalStatus');
+        if (bStatus) {
+            bStatus.innerText = `v112.1 JACKPOT • अगला सिग्नल: ${finalSignal}`;
+        }
+
+        return Object.assign({}, baseRes, {
+            signal: finalSignal,
+            flowMetrics: flowMetrics
+        });
+    };
+
+    window.onload = function() {
+        recalculatePlan();
+        let initA = analyzeSmartBrain();
+        currentSignal = initA.signal;
+        previousTrendText = initA.prevTrendMain;
+        previousTrendSub = initA.prevTrendSub;
+        previousChanceLabel = initA.prevChanceLabel;
+        previousIsHighChance = initA.prevHighChance;
+        currentLapName = initA.lapName;
+        luckySmallNum = initA.smallNum;
+        luckyBigNum = initA.bigNum;
+        updatePsychologyMentor();
+        updateUI();
+        drawChart();
+    };
+
+    window.addEventListener('resize', drawChart);
+</script>
+</body>
+</html>
